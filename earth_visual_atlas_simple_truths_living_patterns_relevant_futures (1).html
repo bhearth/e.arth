@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Visual Atlas — Simple Truths, Living Patterns & Relevant Futures</title>
+  <style>
+    /* ==========================================================================
+       MATERIAL DESIGN 3 INSPIRED DESIGN TOKENS (LIGHT SUNLIT DEFAULT + DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg: #f7f4ec;
+      --surface: #ffffff;
+      --surface-variant: #efeadd;
+      --surface-tint: rgba(2, 132, 199, 0.06);
+      --text: #1e293b;
+      --text-muted: #475569;
+      --teal: #0284c7;
+      --teal-soft: #e0f2fe;
+      --emerald: #15803d;
+      --emerald-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --terracotta: #c2410c;
+      --terracotta-soft: #ffedd5;
+      --border: rgba(30, 41, 59, 0.10);
+      --shadow-1: 0 2px 8px rgba(30, 41, 59, 0.07), 0 1px 3px rgba(30, 41, 59, 0.05);
+      --shadow-2: 0 10px 28px rgba(30, 41, 59, 0.11), 0 4px 10px rgba(30, 41, 59, 0.06);
+      --shadow-3: 0 18px 42px rgba(30, 41, 59, 0.18), 0 6px 16px rgba(30, 41, 59, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --nav-bg: rgba(247, 244, 236, 0.88);
+      --overlay-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1722;
+      --surface: #182232;
+      --surface-variant: #223046;
+      --surface-tint: rgba(56, 189, 248, 0.08);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --teal: #38bdf8;
+      --teal-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #4ade80;
+      --emerald-soft: rgba(74, 222, 128, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --terracotta: #fb923c;
+      --terracotta-soft: rgba(251, 146, 60, 0.16);
+      --border: rgba(241, 245, 249, 0.12);
+      --shadow-1: 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.44);
+      --shadow-3: 0 20px 48px rgba(0, 0, 0, 0.58);
+      --nav-bg: rgba(15, 23, 34, 0.90);
+      --overlay-bg: rgba(24, 34, 50, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 130px;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       PICTURE-ONLY MODE (UNIVERSAL VISUAL MODE)
+       ========================================================================== */
+    body.picture-only .text-desc,
+    body.picture-only .text-sub,
+    body.picture-only .nav-label,
+    body.picture-only .chip-text {
+      display: none !important;
+    }
+
+    body.picture-only .chapter-title-text {
+      font-size: 1.05rem;
+      opacity: 0.78;
+    }
+
+    /* ==========================================================================
+       TOP STICKY ICON NAVIGATION BAR
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-chapters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .nav-chapters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-1);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-1);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--teal);
+    }
+
+    .icon-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    /* ==========================================================================
+       MAIN ATLAS CONTAINER & HERO
+       ========================================================================== */
+    .atlas {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 14px 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-variant) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-2);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1.25fr 1fr;
+        padding: 36px 34px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 16px;
+    }
+
+    .hero-glyph-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .glyph-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-1);
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       CHAPTER CARDS & HEADERS
+       ========================================================================== */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 18px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-2);
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 680px) {
+      .chapter {
+        padding: 32px 30px;
+      }
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chapter-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: var(--teal-soft);
+      flex-shrink: 0;
+    }
+
+    .chapter-head h2 {
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .chapter-head p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       CHAPTER 1: NATURE'S SOCIAL ENGINEERS
+       ========================================================================== */
+    .nature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .nature-card {
+      background: var(--surface-variant);
+      border: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow-2);
+    }
+
+    .nature-card.pulsing {
+      animation: cardPop 0.55s ease;
+      border-color: var(--emerald);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .nature-svg-box {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      box-shadow: var(--shadow-1);
+    }
+
+    .nature-svg-box svg {
+      width: 100%;
+      height: 155px;
+      display: block;
+    }
+
+    .eq-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .nature-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .nature-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* SVG Keyframe Animations for Chapter 1 */
+    .spin-slow {
+      transform-origin: 110px 82px;
+      animation: spinOrbit 14s linear infinite;
+    }
+    .nature-card.pulsing .spin-slow {
+      animation-duration: 4s;
+    }
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .ant-march {
+      animation: antWalk 6s linear infinite;
+    }
+    .nature-card.pulsing .ant-march {
+      animation-duration: 2s;
+    }
+    @keyframes antWalk {
+      0% { transform: translateX(-22px); }
+      50% { transform: translateX(22px); }
+      100% { transform: translateX(-22px); }
+    }
+
+    .bee-float {
+      animation: beeBob 3.2s ease-in-out infinite;
+    }
+    @keyframes beeBob {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(8px, -7px); }
+    }
+
+    .grass-sway {
+      transform-origin: bottom center;
+      animation: sway 3.6s ease-in-out infinite;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    /* ==========================================================================
+       CHAPTER 2: OCEAN SALT CYCLE & COCONUT MIRACLE
+       ========================================================================== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .m3-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .m3-tab.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      box-shadow: var(--shadow-1);
+    }
+
+    .scene-frame {
+      background: var(--surface-variant);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .scene-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+    }
+
+    .coconut-panel {
+      background: linear-gradient(135deg, var(--emerald-soft), var(--amber-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--emerald);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-1);
+    }
+
+    .stat-tile .big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--emerald);
+      display: block;
+    }
+
+    .stat-tile .lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .icon-stack-bar {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-align: center;
+      min-height: 46px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* ==========================================================================
+       CHAPTER 3: CLEAR THE CLUTTER (CANVAS + GIT-AM CHIPS)
+       ========================================================================== */
+    .clarity-controls {
+      background: var(--surface-variant);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .clarity-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      background: #1e293b;
+    }
+
+    .clarity-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .clarity-badge-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .canvas-pill {
+      background: rgba(15, 23, 42, 0.76);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .choice-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-chip.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .pair-card {
+      background: var(--surface-variant);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       CHAPTER 4: 100 -> 10 -> 1 AMPLIFICATION FOREST
+       ========================================================================== */
+    .leap-btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .leap-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .leap-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+      box-shadow: var(--shadow-1);
+    }
+
+    .forest-svg-wrap {
+      background: radial-gradient(circle at 50% 85%, var(--emerald-soft), var(--surface-variant) 70%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .forest-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      display: block;
+    }
+
+    .forest-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini-slider-box {
+      background: var(--surface-variant);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .mini-slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mini-slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+    }
+
+    /* ==========================================================================
+       CHAPTER 5: THE UNSEEN COMPASS (FUND · INVEST · GROW)
+       ========================================================================== */
+    .compass-lever-box {
+      background: var(--surface-variant);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .compass-svg-wrap {
+      background: var(--surface-variant);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      margin-bottom: 18px;
+    }
+
+    .compass-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .quad-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .quad-fund { background: var(--teal-soft); }
+    .quad-invest { background: var(--amber-soft); }
+    .quad-grow { background: var(--emerald-soft); }
+
+    .quad-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quad-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quad-chip {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-1);
+    }
+
+    /* ==========================================================================
+       CHAPTER 6: EARTH'S NEXT BUILD (VILLAGE MAP, SKILL GPS, BREATH & SIP)
+       ========================================================================== */
+    .track-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .track-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .track-pill.built.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      box-shadow: var(--shadow-1);
+    }
+
+    .track-pill.missing.active {
+      background: var(--terracotta);
+      color: #ffffff;
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-1);
+    }
+
+    .sub-studio {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-top: 18px;
+    }
+
+    .sub-studio-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .skill-btn {
+      appearance: none;
+      border: 2px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-1);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .skill-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .gps-svg-wrap {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .gps-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .breath-sip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .breath-sip-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .micro-card {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .micro-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .micro-head h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pacer-btn {
+      appearance: none;
+      border: none;
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-1);
+    }
+
+    .pacer-btn.paused {
+      background: var(--emerald);
+    }
+
+    .breath-stage {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .breath-stage svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .breath-phase-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .drop-bar {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .drop-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 9px 2px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      opacity: 0.42;
+      transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .drop-btn.filled {
+      opacity: 1;
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-1);
+    }
+
+    .hydration-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       CHAPTER 7: 4-LAYER PLANETARY DEVELOPMENT PLANNER
+       ========================================================================== */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .planner-layout {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    .planner-visual-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .concentric-wrap {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+
+    .concentric-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, var(--teal-soft), var(--emerald-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-ring-svg {
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+
+    .score-info h3 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .score-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .score-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      opacity: 0.38;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .score-badge.lit {
+      opacity: 1;
+      transform: scale(1.04);
+      box-shadow: var(--shadow-1);
+    }
+
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .layer-card {
+      background: var(--surface-variant);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .layer-card.active {
+      border-color: var(--emerald);
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+    }
+
+    .layer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .layer-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .layer-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .layer-card.active .layer-toggle {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .layer-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .layer-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .layer-pct {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--teal);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       PERSISTENT MATERIAL DESIGN 3 FLOATING OVERLAY ("G-F-H · GIT/FIT/HIT · AM")
+       ========================================================================== */
+    .m3-overlay {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      width: min(350px, calc(100vw - 24px));
+      background: var(--overlay-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-3);
+      padding: 14px 16px;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (max-width: 520px) {
+      .m3-overlay {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 10px;
+        width: calc(100vw - 20px);
+      }
+    }
+
+    .m3-overlay.collapsed {
+      width: auto;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .m3-overlay.collapsed .overlay-body {
+      display: none;
+    }
+
+    .overlay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .am-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--amber-soft), var(--emerald-soft));
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-sun {
+      display: inline-block;
+      animation: sunPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.75; }
+    }
+
+    .fab-toggle {
+      appearance: none;
+      border: none;
+      background: var(--teal);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-1);
+      flex-shrink: 0;
+    }
+
+    .overlay-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tile-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gfh-tile {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+
+    .gfh-tile.shuffling {
+      transform: scale(0.92) rotate(-3deg);
+    }
+
+    .gfh-word {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+    }
+
+    .gfh-icon {
+      font-size: 1.15rem;
+      display: block;
+      margin: 2px 0;
+    }
+
+    .gfh-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .overlay-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .jumble-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), var(--emerald));
+      color: #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-1);
+      transition: transform 0.15s ease;
+    }
+
+    .jumble-btn:active {
+      transform: scale(0.96);
+    }
+
+    .mini-pic-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-variant);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-pic-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    .cycle-meter-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-variant);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .cycle-meter-fill {
+      height: 100%;
+      width: 16.6%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald), var(--teal));
+      transition: width 0.3s ease;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media print {
+      .top-nav, .m3-overlay { display: none !important; }
+      body { background: #fff; color: #111; padding-bottom: 0; }
+      .chapter, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP COMPACT STICKY ICON NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="top-nav" aria-label="Atlas chapters">
+    <div class="nav-inner">
+      <div class="nav-chapters">
+        <a class="nav-pill" href="#ch-1"><span>🐧</span><span class="nav-label">1. Nature</span></a>
+        <a class="nav-pill" href="#ch-2"><span>🥥</span><span class="nav-label">2. Ocean &amp; Coconut</span></a>
+        <a class="nav-pill" href="#ch-3"><span>☀️</span><span class="nav-label">3. Clear Clutter</span></a>
+        <a class="nav-pill" href="#ch-4"><span>🌳</span><span class="nav-label">4. 100→10→1</span></a>
+        <a class="nav-pill" href="#ch-5"><span>🧭</span><span class="nav-label">5. Compass</span></a>
+        <a class="nav-pill" href="#ch-6"><span>🛰️</span><span class="nav-label">6. Next Build</span></a>
+        <a class="nav-pill" href="#ch-7"><span>🌐</span><span class="nav-label">7. Earth Plan</span></a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="btn-pic-mode" aria-pressed="false" title="Toggle Picture-Only Universal Mode">
+          <span>🖼️</span><span class="nav-label">Picture Mode</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle Light or Dark Theme" title="Toggle Light/Dark Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="atlas">
+    <!-- ======================================================================
+         HERO BANNER
+         ====================================================================== -->
+    <header class="hero">
+      <div>
+        <span class="hero-badge">🌍 Visual-First Planetary Atlas</span>
+        <h1 class="chapter-title-text">Earth Visual Atlas — Simple Truths, Living Patterns &amp; Relevant Futures</h1>
+        <p class="text-desc">
+          Designed so anyone on Earth—even without reading a single paragraph—can grasp how nature coordinates,
+          why simple abundance beats over-engineered noise, and what humanity truly needs to fund, invest in, and grow.
+        </p>
+        <div class="hero-glyph-strip">
+          <span class="glyph-pill">🐧 Shared Warmth</span>
+          <span class="glyph-pill">🥥 Sweet Living Water</span>
+          <span class="glyph-pill">📖 Git-Am Clarity</span>
+          <span class="glyph-pill">🌳 100 → 10 → 1</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <!-- Bespoke Hero Globe + Sun + Coconut + Bee SVG -->
+        <svg viewBox="0 0 360 220" role="img" aria-label="Sunlit Earth with thriving nature and connected communities">
+          <defs>
+            <radialGradient id="heroSun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </radialGradient>
+            <linearGradient id="heroOcean" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <!-- Soft Sky Halo -->
+          <circle cx="180" cy="115" r="92" fill="#e0f2fe" opacity="0.7" />
+          <!-- Sun -->
+          <circle cx="290" cy="46" r="24" fill="url(#heroSun)" />
+          <!-- Earth Sphere -->
+          <circle cx="180" cy="115" r="68" fill="url(#heroOcean)" />
+          <!-- Landmasses -->
+          <path d="M135 88 Q155 72 182 82 Q202 90 196 112 Q180 124 156 118 Q132 110 135 88 Z" fill="#22c55e" />
+          <path d="M178 130 Q204 126 222 142 Q212 166 184 168 Q166 156 178 130 Z" fill="#15803d" />
+          <!-- Orbiting Contribution Ring -->
+          <ellipse cx="180" cy="115" rx="112" ry="34" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 6" transform="rotate(-14 180 115)" />
+          <circle cx="82" cy="140" r="9" fill="#15803d" />
+          <circle cx="282" cy="92" r="9" fill="#d97706" />
+          <circle cx="180" cy="36" r="7" fill="#0284c7" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         CHAPTER 1: NATURE'S SOCIAL ENGINEERS (PENGUINS, ANTS, BEES, GRASS)
+         ====================================================================== -->
+    <section class="chapter" id="ch-1">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🌍</div>
+          <div>
+            <h2 class="chapter-title-text">1. Nature's Social Engineers</h2>
+            <p class="text-desc">Tap any living teacher to pulse its rhythm. Universal picture lessons anyone can understand instantly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nature-grid">
+        <!-- 1. PENGUINS -->
+        <article class="nature-card" tabindex="0" role="button" aria-label="Penguins Huddle Rotation">
+          <div class="nature-svg-box">
+            <svg viewBox="0 0 220 160" role="img" aria-label="Penguins rotating in a warm huddle on ice">
+              <rect width="220" height="160" rx="12" fill="#e0f2fe" />
+              <!-- Warm Center Glow -->
+              <circle cx="110" cy="82" r="34" fill="#fde68a" opacity="0.85" />
+              <circle cx="110" cy="82" r="18" fill="#f59e0b" opacity="0.7" />
+              <!-- Rotating Huddle Ring -->
+              <g class="spin-slow">
+                <!-- 6 Cute Geometric Penguins -->
+                <g transform="translate(110, 34)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+                <g transform="translate(152, 58)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+                <g transform="translate(152, 106)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+                <g transform="translate(110, 130)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+                <g transform="translate(68, 106)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+                <g transform="translate(68, 58)">
+                  <ellipse rx="11" ry="14" fill="#1e293b" />
+                  <ellipse cy="2" rx="7" ry="10" fill="#ffffff" />
+                  <polygon points="-3,-6 3,-6 0,-1" fill="#f59e0b" />
+                </g>
+              </g>
+              <!-- Rotation Arrow -->
+              <circle cx="110" cy="82" r="64" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 5" opacity="0.6" />
+            </svg>
+          </div>
+          <div class="eq-badge">🐧 + ❄️ = 🔥❤️</div>
+          <h3 class="text-sub">Penguins: Shared Warmth</h3>
+          <p class="text-desc">Outer penguins rotate into the warm center. Co-living ensures no one freezes on the edge.</p>
+        </article>
+
+        <!-- 2. ANTS -->
+        <article class="nature-card" tabindex="0" role="button" aria-label="Ants Zero-Boss Trails">
+          <div class="nature-svg-box">
+            <svg viewBox="0 0 220 160" role="img" aria-label="Ants carrying a giant leaf together along a glowing trail">
+              <rect width="220" height="160" rx="12" fill="#fef3c7" />
+              <!-- Ground & Glowing Trail -->
+              <rect y="118" width="220" height="42" fill="#d97706" opacity="0.22" />
+              <path d="M12 124 Q110 112 208 124" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6" />
+              <!-- Marching Ants + Giant Leaf -->
+              <g class="ant-march">
+                <!-- Giant Green Leaf -->
+                <path d="M55 72 Q110 34 168 68 Q114 96 55 72 Z" fill="#15803d" />
+                <path d="M62 71 Q110 66 158 68" stroke="#86efac" stroke-width="2" fill="none" />
+                <!-- 3 Ants underneath -->
+                <g fill="#7c2d12">
+                  <circle cx="76" cy="108" r="5" /><circle cx="85" cy="108" r="4" /><circle cx="93" cy="107" r="4" />
+                  <circle cx="110" cy="108" r="5" /><circle cx="119" cy="108" r="4" /><circle cx="127" cy="107" r="4" />
+                  <circle cx="144" cy="108" r="5" /><circle cx="153" cy="108" r="4" /><circle cx="161" cy="107" r="4" />
+                </g>
+                <!-- Legs holding leaf -->
+                <g stroke="#7c2d12" stroke-width="2">
+                  <line x1="85" y1="104" x2="85" y2="82" />
+                  <line x1="119" y1="104" x2="119" y2="84" />
+                  <line x1="153" y1="104" x2="153" y2="78" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="eq-badge">🐜🐜🐜 + 🍃 = 🏔️✨</div>
+          <h3 class="text-sub">Ants: Zero-Boss Strength</h3>
+          <p class="text-desc">Simple shared trails coordinate millions without policing teams or central bosses.</p>
+        </article>
+
+        <!-- 3. BEES -->
+        <article class="nature-card" tabindex="0" role="button" aria-label="Bees Contribute Over Take">
+          <div class="nature-svg-box">
+            <svg viewBox="0 0 220 160" role="img" aria-label="Bees pollinating flowers and building golden honeycombs">
+              <rect width="220" height="160" rx="12" fill="#dcfce7" />
+              <!-- Golden Honeycomb -->
+              <g fill="#fbbf24" stroke="#d97706" stroke-width="2" opacity="0.9">
+                <polygon points="168,26 184,35 184,53 168,62 152,53 152,35" />
+                <polygon points="184,53 200,62 200,80 184,89 168,80 168,62" />
+                <polygon points="152,53 168,62 168,80 152,89 136,80 136,62" />
+              </g>
+              <!-- Blooming Flowers -->
+              <g transform="translate(56, 114)">
+                <line x1="0" y1="0" x2="0" y2="38" stroke="#15803d" stroke-width="4" />
+                <circle cx="0" cy="-12" r="10" fill="#fb7185" />
+                <circle cx="12" cy="0" r="10" fill="#fb7185" />
+                <circle cx="-12" cy="0" r="10" fill="#fb7185" />
+                <circle cx="0" cy="12" r="10" fill="#fb7185" />
+                <circle cx="0" cy="0" r="8" fill="#facc15" />
+              </g>
+              <g transform="translate(114, 124) scale(0.8)">
+                <line x1="0" y1="0" x2="0" y2="38" stroke="#15803d" stroke-width="4" />
+                <circle cx="0" cy="-12" r="10" fill="#a78bfa" />
+                <circle cx="12" cy="0" r="10" fill="#a78bfa" />
+                <circle cx="-12" cy="0" r="10" fill="#a78bfa" />
+                <circle cx="0" cy="12" r="10" fill="#a78bfa" />
+                <circle cx="0" cy="0" r="8" fill="#facc15" />
+              </g>
+              <!-- Animated Bee -->
+              <g class="bee-float" transform="translate(86, 56)">
+                <ellipse cx="0" cy="-10" rx="8" ry="5" fill="#ffffff" opacity="0.85" />
+                <ellipse cx="0" cy="0" rx="14" ry="9" fill="#facc15" stroke="#1e293b" stroke-width="2" />
+                <line x1="-4" y1="-8" x2="-4" y2="8" stroke="#1e293b" stroke-width="3" />
+                <line x1="4" y1="-8" x2="4" y2="8" stroke="#1e293b" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+          <div class="eq-badge">🐝 + 🌸 = 🍯 + 🌸🌸🌸</div>
+          <h3 class="text-sub">Bees: Contribute &gt; Take</h3>
+          <p class="text-desc">Taking nectar multiplies flowers. True contribution enriches the whole garden.</p>
+        </article>
+
+        <!-- 4. GRASS -->
+        <article class="nature-card" tabindex="0" role="button" aria-label="Grass Quiet Foundation">
+          <div class="nature-svg-box">
+            <svg viewBox="0 0 220 160" role="img" aria-label="Swaying grass blades with deep interconnected roots catching rain">
+              <rect width="220" height="92" rx="12" fill="#e0f2fe" />
+              <!-- Soil Layer -->
+              <rect y="92" width="220" height="68" fill="#78350f" opacity="0.85" />
+              <!-- Raindrops -->
+              <g fill="#0284c7">
+                <circle cx="52" cy="24" r="3.5" /><circle cx="106" cy="18" r="3.5" /><circle cx="164" cy="28" r="3.5" />
+              </g>
+              <!-- Swaying Grass Blades -->
+              <g class="grass-sway" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none">
+                <path d="M40 94 Q34 62 28 46" />
+                <path d="M62 94 Q68 58 76 42" />
+                <path d="M92 94 Q88 52 98 34" />
+                <path d="M124 94 Q130 56 120 38" />
+                <path d="M154 94 Q164 60 174 44" />
+                <path d="M182 94 Q188 64 196 50" />
+              </g>
+              <!-- Deep Interconnected Root Web -->
+              <g stroke="#fde68a" stroke-width="2" fill="none" opacity="0.85">
+                <path d="M40 94 Q62 120 92 142" />
+                <path d="M92 94 Q74 118 52 146" />
+                <path d="M92 94 Q112 122 144 146" />
+                <path d="M154 94 Q132 124 106 148" />
+                <path d="M154 94 Q174 120 190 144" />
+              </g>
+            </svg>
+          </div>
+          <div class="eq-badge">🌱 + 🌧️ = 💧🌍</div>
+          <h3 class="text-sub">Grass: Quiet Foundation</h3>
+          <p class="text-desc">Humble roots hold soil, catch rain, and cool the Earth—simple foundations sustain everything.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 2: THE OCEAN SALT CYCLE & THE COCONUT MIRACLE
+         ====================================================================== -->
+    <section class="chapter" id="ch-2">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🥥</div>
+          <div>
+            <h2 class="chapter-title-text">2. The Ocean Salt Cycle &amp; The Coconut Miracle</h2>
+            <p class="text-desc">Why oceans stay salty, why making the ocean sweet is not needed, and how a single coconut palm solves hydration simply.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Ocean and Coconut Visual Modes">
+        <button type="button" class="m3-tab active" data-ocean-mode="natural" role="tab" aria-selected="true">🌊 Natural Salt Cycle</button>
+        <button type="button" class="m3-tab" data-ocean-mode="sweet" role="tab" aria-selected="false">🚫 Make Ocean Sweet?</button>
+        <button type="button" class="m3-tab" data-ocean-mode="coconut" role="tab" aria-selected="false">🥥 The Coconut Miracle</button>
+      </div>
+
+      <div class="scene-frame">
+        <svg id="ocean-svg" viewBox="0 0 800 320" role="img" aria-label="Interactive diagram of the ocean salt cycle and coastal coconut palm">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="100%" stop-color="#f0f9ff" />
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#075985" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="800" height="320" rx="16" fill="url(#skyGrad)" />
+
+          <!-- Sun -->
+          <circle cx="92" cy="64" r="34" fill="#fbbf24" />
+          <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+            <line x1="92" y1="18" x2="92" y2="8" />
+            <line x1="138" y1="64" x2="148" y2="64" />
+            <line x1="126" y1="30" x2="134" y2="22" />
+            <line x1="126" y1="98" x2="134" y2="106" />
+          </g>
+
+          <!-- Mountains & Land -->
+          <path d="M430 220 L540 96 L645 220 Z" fill="#64748b" />
+          <path d="M510 130 L540 96 L570 130 Z" fill="#f8fafc" />
+          <path d="M400 220 Q560 190 800 210 L800 320 L400 320 Z" fill="#d97706" opacity="0.25" />
+          <path d="M410 220 Q600 202 800 220 L800 320 L410 320 Z" fill="#15803d" opacity="0.28" />
+
+          <!-- Ocean -->
+          <path id="ocean-body" d="M0 218 Q110 206 220 218 T440 218 L440 320 L0 320 Z" fill="url(#seaGrad)" />
+
+          <!-- Marine Life (fades in "sweet" mode) -->
+          <g id="marine-life" fill="#bae6fd" font-size="22">
+            <text x="65" y="270">🐟</text>
+            <text x="155" y="292">🐋</text>
+            <text x="275" y="268">🐠</text>
+            <text x="345" y="294">🪸</text>
+          </g>
+
+          <!-- Evaporation Arrows & Clouds -->
+          <g id="evap-group" stroke="#0284c7" stroke-width="3" fill="none" stroke-dasharray="6 5">
+            <path d="M120 200 Q112 150 136 108" />
+            <path d="M210 200 Q202 150 226 108" />
+          </g>
+          <!-- Clouds -->
+          <g fill="#ffffff">
+            <ellipse cx="190" cy="84" rx="46" ry="22" />
+            <ellipse cx="222" cy="76" rx="34" ry="20" />
+            <ellipse cx="470" cy="68" rx="52" ry="24" />
+            <ellipse cx="508" cy="62" rx="36" ry="20" />
+          </g>
+
+          <!-- Sweet Rain over Mountains -->
+          <g stroke="#0284c7" stroke-width="3" stroke-linecap="round">
+            <line x1="452" y1="98" x2="446" y2="122" />
+            <line x1="480" y1="98" x2="474" y2="122" />
+            <line x1="508" y1="98" x2="502" y2="122" />
+          </g>
+
+          <!-- River carrying rock minerals back to sea -->
+          <path d="M520 156 Q480 190 432 218" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round" />
+          <g id="mineral-dots" fill="#f59e0b">
+            <circle cx="496" cy="176" r="4" />
+            <circle cx="472" cy="194" r="4" />
+            <circle cx="448" cy="208" r="4" />
+          </g>
+
+          <!-- Coastal Coconut Palm -->
+          <g id="coconut-palm" transform="translate(650, 96)">
+            <!-- Highlight Halo (shown in Coconut Mode) -->
+            <circle id="palm-halo" cx="12" cy="54" r="88" fill="#4ade80" opacity="0" />
+            <!-- Trunk -->
+            <path d="M0 134 Q18 76 10 22" stroke="#92400e" stroke-width="14" stroke-linecap="round" fill="none" />
+            <!-- Fronds -->
+            <path d="M10 22 Q-38 4 -64 34" stroke="#15803d" stroke-width="9" stroke-linecap="round" fill="none" />
+            <path d="M10 22 Q-26 -18 -56 -8" stroke="#16a34a" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path d="M10 22 Q48 -14 78 6" stroke="#15803d" stroke-width="9" stroke-linecap="round" fill="none" />
+            <path d="M10 22 Q54 14 72 46" stroke="#16a34a" stroke-width="8" stroke-linecap="round" fill="none" />
+            <!-- Coconuts -->
+            <circle cx="2" cy="30" r="9" fill="#65a30d" stroke="#3f6212" stroke-width="2" />
+            <circle cx="18" cy="32" r="9" fill="#65a30d" stroke="#3f6212" stroke-width="2" />
+            <circle cx="10" cy="40" r="9" fill="#84cc16" stroke="#3f6212" stroke-width="2" />
+          </g>
+
+          <!-- Mode Banner Overlay Inside SVG -->
+          <g id="ocean-mode-banner">
+            <rect x="24" y="16" width="388" height="40" rx="20" fill="#0f172a" opacity="0.82" />
+            <text id="ocean-banner-text" x="42" y="41" fill="#ffffff" font-size="14" font-weight="800">
+              🌊 ~3.5% Salt Balance: Rain dissolves minerals → Sea stays alive
+            </text>
+          </g>
+
+          <!-- Stamp for Sweet Ocean Mode (Hidden by default) -->
+          <g id="sweet-stamp" opacity="0">
+            <rect x="135" y="114" width="370" height="72" rx="16" fill="#dc2626" opacity="0.92" />
+            <text x="320" y="144" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="900">
+              🚫 NOT NEEDED — RESPECT NATURE
+            </text>
+            <text x="320" y="168" text-anchor="middle" fill="#fee2e2" font-size="13" font-weight="700">
+              ~33,000+ yrs to cycle • Marine life &amp; climate pump would fail
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Interactive "Drink More Coconut Water" Visual Slider -->
+      <div class="coconut-panel">
+        <div class="slider-row">
+          <strong style="font-size: 0.95rem;">🌴 Plant Local Coconut Palms: <span id="palm-count-lbl">10</span> Palms</strong>
+          <input type="range" id="palm-slider" min="1" max="100" value="10" aria-label="Number of coconut palms planted" />
+        </div>
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <span class="big" id="coco-per-yr">650</span>
+            <span class="lbl">🥥 Sweet Coconuts / Year</span>
+          </div>
+          <div class="stat-tile">
+            <span class="big" id="bottles-saved">650</span>
+            <span class="lbl">♻️ Plastic Bottles Avoided</span>
+          </div>
+          <div class="stat-tile">
+            <span class="big" id="shade-area">350 m²</span>
+            <span class="lbl">🌿 Living Shade &amp; Cooling</span>
+          </div>
+        </div>
+        <div class="icon-stack-bar" id="coco-icon-stack" aria-label="Visual stack of coconuts"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 3: CLEAR THE CLUTTER — KNOWING -> DOING -> BEING & GIT-AM
+         ====================================================================== -->
+    <section class="chapter" id="ch-3">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">☀️</div>
+          <div>
+            <h2 class="chapter-title-text">3. Clear the Clutter — Knowing → Doing → Being</h2>
+            <p class="text-desc">When visible harm is seen clearly, clutter dissolves without policing teams—aligning mind, action, and being.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="clarity-controls">
+        <div class="slider-row" style="margin-bottom: 0;">
+          <strong>🌫️ Fog &amp; Noise (0%) ⇄ ☀️ Clear Living (100%): <span id="clarity-pct">70%</span></strong>
+          <input type="range" id="clarity-slider" min="0" max="100" value="70" aria-label="Clarity and Elimination Slider" />
+        </div>
+      </div>
+
+      <div class="clarity-canvas-wrap">
+        <canvas id="clarity-canvas"></canvas>
+        <div class="clarity-badge-overlay">
+          <span class="canvas-pill" id="clarity-status">☀️ Visible Harm Clearing</span>
+          <span class="canvas-pill" id="police-teams">🛡️ Policing Teams Needed: Low</span>
+        </div>
+      </div>
+
+      <!-- 3 Compact Visual Toggle Chips -->
+      <div class="chip-row" role="group" aria-label="Git-Am Choice Filters">
+        <button type="button" class="choice-chip active" data-gitam="choose">✅ <span class="chip-text">What to Choose</span></button>
+        <button type="button" class="choice-chip" data-gitam="when">⏰ <span class="chip-text">When to Choose</span></button>
+        <button type="button" class="choice-chip" data-gitam="eliminate">🚫 <span class="chip-text">What to Eliminate</span></button>
+      </div>
+
+      <div class="pair-grid" id="gitam-pairs"></div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 4: THE 100 -> 10 -> 1 AMPLIFICATION FOREST (3 LEAPS / 9 YEARS)
+         ====================================================================== -->
+    <section class="chapter" id="ch-4">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🌳</div>
+          <div>
+            <h2 class="chapter-title-text">4. The 100 → 10 → 1 Amplification Forest</h2>
+            <p class="text-desc">100 people nurture 10 builders; 10 builders nurture 1 catalyst. Watch 3 leaps (9 years) bloom across Earth.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="leap-btn-row" role="group" aria-label="Leap Timeline">
+        <button type="button" class="leap-btn" data-leap="0">🌱 Seed (Yr 0)</button>
+        <button type="button" class="leap-btn" data-leap="1">🌿 Leap 1 (Yr 3)</button>
+        <button type="button" class="leap-btn" data-leap="2">🌳 Leap 2 (Yr 6)</button>
+        <button type="button" class="leap-btn active" data-leap="3">🌍 Leap 3 (Yr 9)</button>
+      </div>
+
+      <div class="forest-svg-wrap">
+        <svg id="forest-svg" viewBox="0 0 760 280" role="img" aria-label="Amplification Forest constellation growing across leaps"></svg>
+      </div>
+
+      <div class="forest-sliders">
+        <div class="mini-slider-box">
+          <label for="sl-start-teams"><span>🌱 Starting Teams (×100)</span><strong id="lbl-start-teams">100</strong></label>
+          <input type="range" id="sl-start-teams" min="10" max="500" step="10" value="100" />
+        </div>
+        <div class="mini-slider-box">
+          <label for="sl-amp-rate"><span>⚡ Leap Multiplier</span><strong id="lbl-amp-rate">10x</strong></label>
+          <input type="range" id="sl-amp-rate" min="2" max="12" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <span class="big" id="f-people">10M</span>
+          <span class="lbl">👥 People Reached</span>
+        </div>
+        <div class="stat-tile">
+          <span class="big" id="f-teams">100K</span>
+          <span class="lbl">🌳 Active Groves</span>
+        </div>
+        <div class="stat-tile">
+          <span class="big" id="f-builders">1M</span>
+          <span class="lbl">🛠️ Core Builders</span>
+        </div>
+        <div class="stat-tile">
+          <span class="big" id="f-catalysts">100K</span>
+          <span class="lbl">🌟 Catalysts</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 5: THE UNSEEN COMPASS — FUND · INVEST · GROW
+         ====================================================================== -->
+    <section class="chapter" id="ch-5">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🧭</div>
+          <div>
+            <h2 class="chapter-title-text">5. The Unseen Compass — Fund · Invest · Grow</h2>
+            <p class="text-desc">Slide the lever to shift civilization from bloated distraction bubbles into relevant Earth-first abundance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="compass-lever-box">
+        <div class="slider-row" style="margin-bottom: 0;">
+          <strong>⚖️ Rebalance Civilization: <span id="rebalance-lbl">75% Relevant Earth-First</span></strong>
+          <input type="range" id="rebalance-slider" min="0" max="100" value="75" aria-label="Rebalance Civilization Lever" />
+        </div>
+      </div>
+
+      <div class="compass-svg-wrap">
+        <svg id="compass-svg" viewBox="0 0 780 280" role="img" aria-label="Bubble balance diagram shifting from blind noise to relevant funding, investing, and growing">
+          <!-- Flow Streams -->
+          <path id="flow-1" d="M210 140 Q350 70 490 74" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 6" opacity="0.7" />
+          <path id="flow-2" d="M210 140 Q360 140 530 146" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="6 6" opacity="0.7" />
+          <path id="flow-3" d="M210 140 Q350 210 490 216" fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="6 6" opacity="0.7" />
+
+          <!-- Left: Blind Noise Bubbles -->
+          <g id="noise-group">
+            <circle id="b-noise-1" cx="150" cy="128" r="56" fill="#94a3b8" opacity="0.75" />
+            <text x="150" y="124" text-anchor="middle" font-size="22">📱💨</text>
+            <text x="150" y="146" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="800">Ad Noise</text>
+
+            <circle id="b-noise-2" cx="220" cy="192" r="34" fill="#ef4444" opacity="0.55" />
+            <text x="220" y="198" text-anchor="middle" font-size="18">🗑️📦</text>
+          </g>
+
+          <!-- Right: Relevant Earth-First Bubbles -->
+          <g id="relevant-group">
+            <circle id="b-fund" cx="530" cy="74" r="48" fill="#0284c7" opacity="0.88" />
+            <text x="530" y="70" text-anchor="middle" font-size="22">🏛️💧</text>
+            <text x="530" y="92" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">FUND</text>
+
+            <circle id="b-invest" cx="635" cy="146" r="52" fill="#d97706" opacity="0.88" />
+            <text x="635" y="142" text-anchor="middle" font-size="22">🛠️🌟</text>
+            <text x="635" y="164" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">INVEST</text>
+
+            <circle id="b-grow" cx="530" cy="214" r="50" fill="#15803d" opacity="0.88" />
+            <text x="530" y="210" text-anchor="middle" font-size="22">🥥🌱</text>
+            <text x="530" y="232" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">GROW</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="quadrant-grid">
+        <article class="quad-card quad-fund">
+          <h3>🏛️ <span class="text-sub">WHAT TO FUND</span></h3>
+          <div class="quad-icons">
+            <span class="quad-chip">📚 Shared Libraries</span>
+            <span class="quad-chip">🏡 Co-Living Commons</span>
+            <span class="quad-chip">🎨 Visual Learning Art</span>
+            <span class="quad-chip">💧 Rain Catchments</span>
+          </div>
+        </article>
+        <article class="quad-card quad-invest">
+          <h3>🛠️ <span class="text-sub">WHAT TO INVEST IN</span></h3>
+          <div class="quad-icons">
+            <span class="quad-chip">🌳 100→10→1 Chains</span>
+            <span class="quad-chip">💻 Open Creator Tools</span>
+            <span class="quad-chip">🔧 Local Makerspaces</span>
+            <span class="quad-chip">🤝 Peer Mentorship</span>
+          </div>
+        </article>
+        <article class="quad-card quad-grow">
+          <h3>🥥 <span class="text-sub">WHAT TO GROW</span></h3>
+          <div class="quad-icons">
+            <span class="quad-chip">🌴 Coconut &amp; Fruit Groves</span>
+            <span class="quad-chip">🐝 Pollinator Corridors</span>
+            <span class="quad-chip">🌱 Seed Commons</span>
+            <span class="quad-chip">☀️ Calm Daily Habits</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 6: EARTH'S NEXT BUILD — ALREADY REACHING vs. STILL MISSING
+         ====================================================================== -->
+    <section class="chapter" id="ch-6">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🛰️</div>
+          <div>
+            <h2 class="chapter-title-text">6. Earth's Next Build — Reached vs. Still Missing</h2>
+            <p class="text-desc">Shopping parcels, 6.3B internet connectivity, and AI now reach remote villages—yet Skill GPS and hourly breath &amp; water habits are still missing.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Remote-Village Contrast Tracks -->
+      <div class="track-bar" role="group" aria-label="Already Built Rails">
+        <button type="button" class="track-pill built active" data-village-pin="delivery">📦 <span class="chip-text">Remote Delivery</span></button>
+        <button type="button" class="track-pill built active" data-village-pin="connect">📡 <span class="chip-text">6.3B Connectivity (76%)</span></button>
+        <button type="button" class="track-pill built active" data-village-pin="ai">🤖 <span class="chip-text">AI &amp; Open Education</span></button>
+        <button type="button" class="track-pill missing active" data-village-pin="gps">🧭 <span class="chip-text">Missing: Skill GPS</span></button>
+        <button type="button" class="track-pill missing active" data-village-pin="micro">🌬️💧 <span class="chip-text">Missing: Breath &amp; Sips</span></button>
+      </div>
+
+      <div class="scene-frame">
+        <svg id="village-svg" viewBox="0 0 800 300" role="img" aria-label="Illustrated remote village showing solved rails like delivery, internet, and AI alongside missing skill GPS and micro-health habits">
+          <defs>
+            <linearGradient id="vSky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="100%" stop-color="#f0f9ff" />
+            </linearGradient>
+          </defs>
+          <rect width="800" height="300" rx="16" fill="url(#vSky)" />
+          <!-- Distant Hills & Village Ground -->
+          <path d="M0 205 Q180 140 370 195 T800 185 L800 300 L0 300 Z" fill="#86efac" opacity="0.65" />
+          <path d="M0 232 Q260 205 520 230 T800 222 L800 300 L0 300 Z" fill="#15803d" opacity="0.35" />
+          <!-- Village Road -->
+          <path d="M0 264 Q240 246 470 264 T800 256" fill="none" stroke="#d97706" stroke-width="18" opacity="0.35" />
+
+          <!-- Village Homes -->
+          <g transform="translate(270, 178)">
+            <rect x="0" y="26" width="64" height="44" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+            <polygon points="-6,26 32,0 70,26" fill="#c2410c" />
+            <rect x="24" y="44" width="16" height="26" rx="2" fill="#78350f" />
+          </g>
+          <g transform="translate(360, 188)">
+            <rect x="0" y="22" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" />
+            <polygon points="-5,22 27,0 59,22" fill="#0284c7" />
+          </g>
+
+          <!-- PIN 1: Remote Delivery Van & Parcel -->
+          <g id="pin-delivery" style="transition: opacity 0.25s ease;">
+            <rect x="46" y="226" width="84" height="34" rx="8" fill="#0284c7" />
+            <circle cx="66" cy="262" r="8" fill="#1e293b" />
+            <circle cx="112" cy="262" r="8" fill="#1e293b" />
+            <text x="88" y="249" text-anchor="middle" font-size="18">📦</text>
+            <rect x="34" y="186" width="120" height="28" rx="14" fill="#0284c7" />
+            <text x="94" y="204" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">✅ Parcels Reach</text>
+          </g>
+
+          <!-- PIN 2: Satellite & Tower Connectivity (6.3B) -->
+          <g id="pin-connect" style="transition: opacity 0.25s ease;">
+            <text x="195" y="54" font-size="28">🛰️</text>
+            <path d="M214 66 Q248 118 282 172" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" />
+            <rect x="132" y="76" width="150" height="28" rx="14" fill="#0284c7" />
+            <text x="207" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">✅ 6.3B Online (76%)</text>
+          </g>
+
+          <!-- PIN 3: AI & Open Education -->
+          <g id="pin-ai" style="transition: opacity 0.25s ease;">
+            <circle cx="465" cy="96" r="30" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+            <text x="465" y="104" text-anchor="middle" font-size="24">🤖📖</text>
+            <path d="M446 122 L405 186" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 5" />
+            <rect x="392" y="34" width="150" height="28" rx="14" fill="#0284c7" />
+            <text x="467" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">✅ AI &amp; Open Learning</text>
+          </g>
+
+          <!-- PIN 4: MISSING — Skill-Learning GPS -->
+          <g id="pin-gps" style="transition: opacity 0.25s ease;">
+            <circle cx="628" cy="126" r="40" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="628" y="124" text-anchor="middle" font-size="24">🧭❓</text>
+            <text x="628" y="146" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="900">STUCK IN TABS</text>
+            <rect x="548" y="54" width="166" height="28" rx="14" fill="#c2410c" />
+            <text x="631" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">⚠️ Missing: Skill GPS</text>
+          </g>
+
+          <!-- PIN 5: MISSING — Hourly Breath & Water Sips -->
+          <g id="pin-micro" style="transition: opacity 0.25s ease;">
+            <circle cx="635" cy="236" r="38" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+            <text x="635" y="234" text-anchor="middle" font-size="22">🌬️💧</text>
+            <text x="635" y="254" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="900">HOURLY HABITS</text>
+            <rect x="536" y="176" width="198" height="26" rx="13" fill="#d97706" />
+            <text x="635" y="193" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">⚠️ Missing: Breath + Water Sips</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- UNSTUCK SKILL GPS VISUAL PATHFINDER -->
+      <div class="sub-studio">
+        <div class="sub-studio-title">🧭 <span class="text-sub">Unstuck Skill GPS — Where to Start &amp; What to Do Next</span></div>
+        <div class="skill-btn-grid" role="group" aria-label="Select everyday skill path">
+          <button type="button" class="skill-btn active" data-skill="garden"><span>🌱</span><span class="chip-text">Clean Food &amp; Garden</span></button>
+          <button type="button" class="skill-btn" data-skill="ai"><span>📱</span><span class="chip-text">Mobile &amp; AI Creation</span></button>
+          <button type="button" class="skill-btn" data-skill="solar"><span>☀️</span><span class="chip-text">Local Repair &amp; Solar</span></button>
+          <button type="button" class="skill-btn" data-skill="health"><span>🧘</span><span class="chip-text">Daily Health &amp; Craft</span></button>
+        </div>
+
+        <div class="gps-svg-wrap">
+          <svg id="gps-svg" viewBox="0 0 760 155" role="img" aria-label="4-step visual stepping-stone skill path from Start Here to Show 1 Neighbor"></svg>
+        </div>
+      </div>
+
+      <!-- HOURLY BREATH & SIP VISUAL STUDIO -->
+      <div class="breath-sip-grid">
+        <!-- 1. Hourly Deep Breath Pacer -->
+        <article class="micro-card">
+          <div class="micro-head">
+            <h3>🌬️ <span class="text-sub">Hourly Deep Breath Pacer</span></h3>
+            <button type="button" class="pacer-btn" id="btn-breath-toggle">⏸️ Pause</button>
+          </div>
+          <p class="text-desc" style="font-size:0.84rem; color:var(--text-muted);">1 mindful breath pause every hour resets stress and clears the mind. Follow the lotus ring: Inhale 4s · Hold 2s · Exhale 6s.</p>
+
+          <div class="breath-stage">
+            <svg viewBox="0 0 300 205" role="img" aria-label="Animated lung and lotus breath pacer with 12-hour sun arc">
+              <!-- 12-Hour Sun Arc -->
+              <path d="M26 42 Q150 4 274 42" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.6" />
+              <g id="sun-arc-dots" fill="#f59e0b"></g>
+
+              <!-- Expanding Lotus / Lung Ring -->
+              <circle id="breath-halo" cx="150" cy="122" r="46" fill="#bae6fd" opacity="0.45" />
+              <circle id="breath-core" cx="150" cy="122" r="32" fill="#0284c7" opacity="0.88" />
+              <text x="150" y="129" text-anchor="middle" font-size="24">🪷</text>
+
+              <!-- 3-Ball Breath-Lift Visual -->
+              <circle id="ball-1" cx="72" cy="146" r="8" fill="#15803d" />
+              <circle id="ball-2" cx="150" cy="182" r="7" fill="#0284c7" />
+              <circle id="ball-3" cx="228" cy="146" r="8" fill="#d97706" />
+            </svg>
+            <div class="breath-phase-pill" id="breath-phase-lbl">🌬️ Inhale · 4s</div>
+          </div>
+        </article>
+
+        <!-- 2. Regular Water Sip Rhythm -->
+        <article class="micro-card">
+          <div class="micro-head">
+            <h3>💧 <span class="text-sub">Regular Water Sip Rhythm</span></h3>
+            <span style="font-size:0.84rem; font-weight:800; color:var(--teal);" id="sip-count-lbl">5 / 8 Sips</span>
+          </div>
+          <p class="text-desc" style="font-size:0.84rem; color:var(--text-muted);">Tap hourly drops. Even 1–3% mild fluid loss clouds mood, memory, and energy—regular sips keep the body bright.</p>
+
+          <div class="breath-stage">
+            <svg viewBox="0 0 260 155" role="img" aria-label="Human silhouette filling with clear water as hourly sips increase">
+              <defs>
+                <clipPath id="body-clip">
+                  <circle cx="130" cy="34" r="18" />
+                  <path d="M104 58 Q130 50 156 58 L162 114 Q162 122 152 122 L148 122 L146 148 L114 148 L112 122 L108 122 Q98 122 98 114 Z" />
+                </clipPath>
+              </defs>
+              <!-- Silhouette Outline (Dry/Foggy Base) -->
+              <g fill="#cbd5e1" opacity="0.55">
+                <circle cx="130" cy="34" r="18" />
+                <path d="M104 58 Q130 50 156 58 L162 114 Q162 122 152 122 L148 122 L146 148 L114 148 L112 122 L108 122 Q98 122 98 114 Z" />
+              </g>
+              <!-- Rising Water Fill Inside Silhouette -->
+              <g clip-path="url(#body-clip)">
+                <rect id="water-fill-rect" x="85" y="65" width="90" height="90" fill="#0284c7" opacity="0.88" style="transition: y 0.3s ease, height 0.3s ease;" />
+              </g>
+              <!-- Mood Halo -->
+              <text id="sip-mood-icon" x="196" y="48" font-size="28">🙂</text>
+              <text x="64" y="48" font-size="22">🧠</text>
+            </svg>
+          </div>
+
+          <div class="drop-bar" id="drop-bar" role="group" aria-label="8 hourly water drops"></div>
+          <div class="hydration-readout">
+            <span id="hydration-state">💧 Hydrated &amp; Clear</span>
+            <span class="text-sub" style="color:var(--text-muted);">1–3% loss = fog</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 7: HOW TO PLAN OVERALL DEVELOPMENT OF PLANET EARTH
+         ====================================================================== -->
+    <section class="chapter" id="ch-7">
+      <div class="chapter-head">
+        <div class="chapter-id">
+          <div class="chapter-icon">🌐</div>
+          <div>
+            <h2 class="chapter-title-text">7. How to Plan Overall Development of Planet Earth</h2>
+            <p class="text-desc">Toggle or tune the 4 concentric layers below to shift Earth from "Connected Yet Stuck" to "Breathing, Hydrated, Skilled &amp; Thriving".</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Left: Concentric Earth/Village SVG + Planetary Balance Score -->
+        <div class="planner-visual-col">
+          <div class="concentric-wrap">
+            <svg id="planner-svg" viewBox="0 0 380 320" role="img" aria-label="4-layer concentric planetary development blueprint">
+              <!-- Outer Ring: Layer 4 Commons & 100->10->1 -->
+              <circle id="ring-l4" cx="190" cy="160" r="142" fill="#dcfce7" stroke="#15803d" stroke-width="4" opacity="0.9" style="transition: all 0.3s ease;" />
+              <text x="190" y="34" text-anchor="middle" font-size="16">🌳🤝📚</text>
+
+              <!-- Ring 3: Purposeful Delivery & Connectivity -->
+              <circle id="ring-l3" cx="190" cy="160" r="108" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" opacity="0.9" style="transition: all 0.3s ease;" />
+              <text x="190" y="70" text-anchor="middle" font-size="16">🛰️📦🌱</text>
+
+              <!-- Ring 2: Skill GPS -->
+              <circle id="ring-l2" cx="190" cy="160" r="74" fill="#fef3c7" stroke="#d97706" stroke-width="4" opacity="0.9" style="transition: all 0.3s ease;" />
+              <text x="190" y="106" text-anchor="middle" font-size="16">🧭🛠️</text>
+
+              <!-- Core Ring 1: Micro-Body Rhythm -->
+              <circle id="ring-l1" cx="190" cy="160" r="40" fill="#ffffff" stroke="#0284c7" stroke-width="4" opacity="0.95" style="transition: all 0.3s ease;" />
+              <text x="190" y="166" text-anchor="middle" font-size="22">🌬️💧</text>
+            </svg>
+          </div>
+
+          <div class="score-card">
+            <svg class="score-ring-svg" viewBox="0 0 100 100" role="img" aria-label="Planetary Balance Score Radial Ring">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="10" />
+              <circle id="plan-score-arc" cx="50" cy="50" r="40" fill="none" stroke="#15803d" stroke-width="10"
+                      stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="35"
+                      transform="rotate(-90 50 50)" style="transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;" />
+              <text id="plan-score-pct" x="50" y="55" text-anchor="middle" fill="currentColor" font-size="20" font-weight="900">85%</text>
+            </svg>
+            <div class="score-info">
+              <h3 id="plan-status-title">🌍 Breathing, Hydrated, Skilled &amp; Thriving</h3>
+              <p class="text-desc" style="font-size:0.82rem; color:var(--text-muted);">Planetary Balance Score across all 8.3 billion people.</p>
+              <div class="score-badges">
+                <span class="score-badge lit" id="sb-1">🌬️💧</span>
+                <span class="score-badge lit" id="sb-2">🧭🛠️</span>
+                <span class="score-badge lit" id="sb-3">🛰️📦</span>
+                <span class="score-badge lit" id="sb-4">🌳🤝</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 4 Interactive Layer Controls -->
+        <div class="layer-stack">
+          <div class="layer-card active" data-layer="1">
+            <div class="layer-top">
+              <div class="layer-title"><span>🌬️💧</span><span class="text-sub">Layer 1 · Micro-Body Rhythm</span></div>
+              <button type="button" class="layer-toggle" data-toggle-layer="1">ON</button>
+            </div>
+            <p class="text-desc" style="font-size:0.82rem; color:var(--text-muted);">Hourly deep breathing + regular water sipping + fresh fruit &amp; coconut hydration.</p>
+            <div class="layer-slider-row">
+              <input type="range" min="0" max="100" value="90" data-slider-layer="1" aria-label="Layer 1 strength" />
+              <span class="layer-pct" id="lpct-1">90%</span>
+            </div>
+          </div>
+
+          <div class="layer-card active" data-layer="2">
+            <div class="layer-top">
+              <div class="layer-title"><span>🧭🛠️</span><span class="text-sub">Layer 2 · Skill GPS (Unstuck Learning)</span></div>
+              <button type="button" class="layer-toggle" data-toggle-layer="2">ON</button>
+            </div>
+            <p class="text-desc" style="font-size:0.82rem; color:var(--text-muted);">Picture-first "Start Here → Next Step" pathways turning AI &amp; internet into real capability.</p>
+            <div class="layer-slider-row">
+              <input type="range" min="0" max="100" value="85" data-slider-layer="2" aria-label="Layer 2 strength" />
+              <span class="layer-pct" id="lpct-2">85%</span>
+            </div>
+          </div>
+
+          <div class="layer-card active" data-layer="3">
+            <div class="layer-top">
+              <div class="layer-title"><span>🛰️📦</span><span class="text-sub">Layer 3 · Purposeful Delivery &amp; Rails</span></div>
+              <button type="button" class="layer-toggle" data-toggle-layer="3">ON</button>
+            </div>
+            <p class="text-desc" style="font-size:0.82rem; color:var(--text-muted);">Redirecting last-mile parcels &amp; 6.3B internet rails toward seeds, tools, libraries, and learning kits.</p>
+            <div class="layer-slider-row">
+              <input type="range" min="0" max="100" value="80" data-slider-layer="3" aria-label="Layer 3 strength" />
+              <span class="layer-pct" id="lpct-3">80%</span>
+            </div>
+          </div>
+
+          <div class="layer-card active" data-layer="4">
+            <div class="layer-top">
+              <div class="layer-title"><span>🌳🤝</span><span class="text-sub">Layer 4 · Commons &amp; 100→10→1 Uplift</span></div>
+              <button type="button" class="layer-toggle" data-toggle-layer="4">ON</button>
+            </div>
+            <p class="text-desc" style="font-size:0.82rem; color:var(--text-muted);">Co-working, co-living, shared libraries, and community amplification across 8.3B people.</p>
+            <div class="layer-slider-row">
+              <input type="range" min="0" max="100" value="85" data-slider-layer="4" aria-label="Layer 4 strength" />
+              <span class="layer-pct" id="lpct-4">85%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>🌍 Earth Visual Atlas • Offline-Ready Single-File Interactive Infographic • Zero External Dependencies</span>
+  </footer>
+
+  <!-- ========================================================================
+       PERSISTENT MATERIAL DESIGN 3 FLOATING OVERLAY ("G-F-H · GIT/FIT/HIT · AM")
+       ======================================================================== -->
+  <aside class="m3-overlay" id="m3-overlay" aria-label="G-F-H GIT FIT HIT AM Works Out Overlay">
+    <div class="overlay-top">
+      <div class="am-badge">
+        <span class="pulse-sun">🌅</span>
+        <span id="perm-label">G·F·H • AM WORKS OUT</span>
+      </div>
+      <button type="button" class="fab-toggle" id="overlay-toggle" aria-expanded="true" title="Collapse or Expand Overlay">−</button>
+    </div>
+
+    <div class="overlay-body">
+      <div class="tile-stage" id="gfh-stage">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="cycle-meter-track">
+        <div class="cycle-meter-fill" id="cycle-fill"></div>
+      </div>
+      <div class="overlay-actions">
+        <button type="button" class="jumble-btn" id="btn-jumble">🔀 Jumble G-H-F</button>
+        <button type="button" class="mini-pic-btn" id="btn-overlay-pic" title="Picture-Only Mode">🖼️ Pic</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. THEME & PICTURE-ONLY MODE SYNC
+         ====================================================================== */
+      const btnTheme = document.getElementById("btn-theme");
+      const themeIcon = document.getElementById("theme-icon");
+      const btnPicMode = document.getElementById("btn-pic-mode");
+      const btnOverlayPic = document.getElementById("btn-overlay-pic");
+
+      btnTheme.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+        themeIcon.textContent = isDark ? "🌙" : "☀️";
+      });
+
+      function togglePictureMode() {
+        const active = document.body.classList.toggle("picture-only");
+        btnPicMode.classList.toggle("active", active);
+        btnOverlayPic.classList.toggle("active", active);
+        btnPicMode.setAttribute("aria-pressed", String(active));
+      }
+
+      btnPicMode.addEventListener("click", togglePictureMode);
+      btnOverlayPic.addEventListener("click", togglePictureMode);
+
+      /* ======================================================================
+         2. FLOATING MATERIAL DESIGN OVERLAY: G-F-H JUMBLER
+         ====================================================================== */
+      const overlay = document.getElementById("m3-overlay");
+      const overlayToggle = document.getElementById("overlay-toggle");
+      const gfhStage = document.getElementById("gfh-stage");
+      const btnJumble = document.getElementById("btn-jumble");
+      const permLabel = document.getElementById("perm-label");
+      const cycleFill = document.getElementById("cycle-fill");
+
+      const tileMap = {
+        G: { word: "GIT", icon: "🌿", sub: "Save & Share" },
+        F: { word: "FIT", icon: "⚖️", sub: "Right Fit" },
+        H: { word: "HIT", icon: "🎯", sub: "Clear Action" }
+      };
+
+      const permutations = [
+        ["G", "F", "H"],
+        ["F", "H", "G"],
+        ["H", "G", "F"],
+        ["G", "H", "F"],
+        ["F", "G", "H"],
+        ["H", "F", "G"]
+      ];
+      let permIndex = 0;
+
+      function renderGFH(animate) {
+        const order = permutations[permIndex];
+        permLabel.textContent = order.join("·") + " • AM WORKS OUT";
+        cycleFill.style.width = (((permIndex + 1) / permutations.length) * 100).toFixed(1) + "%";
+
+        gfhStage.innerHTML = "";
+        order.forEach((key) => {
+          const item = tileMap[key];
+          const div = document.createElement("div");
+          div.className = "gfh-tile" + (animate ? " shuffling" : "");
+          div.innerHTML =
+            '<div class="gfh-word">' + item.word + '</div>' +
+            '<span class="gfh-icon">' + item.icon + '</span>' +
+            '<div class="gfh-sub text-sub">' + item.sub + '</div>';
+          gfhStage.appendChild(div);
+          if (animate) {
+            setTimeout(() => div.classList.remove("shuffling"), 220);
+          }
+        });
+      }
+
+      btnJumble.addEventListener("click", () => {
+        permIndex = (permIndex + 1) % permutations.length;
+        renderGFH(true);
+      });
+
+      overlayToggle.addEventListener("click", () => {
+        const collapsed = overlay.classList.toggle("collapsed");
+        overlayToggle.textContent = collapsed ? "+" : "−";
+        overlayToggle.setAttribute("aria-expanded", String(!collapsed));
+      });
+
+      renderGFH(false);
+
+      /* ======================================================================
+         3. CHAPTER 1: NATURE CARD 1-TAP PULSE
+         ====================================================================== */
+      document.querySelectorAll(".nature-card").forEach((card) => {
+        const trigger = () => {
+          card.classList.remove("pulsing");
+          void card.offsetWidth;
+          card.classList.add("pulsing");
+          setTimeout(() => card.classList.remove("pulsing"), 1400);
+        };
+        card.addEventListener("click", trigger);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            trigger();
+          }
+        });
+      });
+
+      /* ======================================================================
+         4. CHAPTER 2: OCEAN SALT CYCLE & COCONUT MIRACLE
+         ====================================================================== */
+      const oceanTabs = document.querySelectorAll("[data-ocean-mode]");
+      const oceanBannerText = document.getElementById("ocean-banner-text");
+      const marineLife = document.getElementById("marine-life");
+      const sweetStamp = document.getElementById("sweet-stamp");
+      const palmHalo = document.getElementById("palm-halo");
+
+      oceanTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const mode = tab.getAttribute("data-ocean-mode");
+          oceanTabs.forEach((t) => {
+            t.classList.toggle("active", t === tab);
+            t.setAttribute("aria-selected", String(t === tab));
+          });
+
+          if (mode === "natural") {
+            oceanBannerText.textContent = "🌊 ~3.5% Salt Balance: Rain dissolves minerals → Sea stays alive";
+            marineLife.setAttribute("opacity", "1");
+            sweetStamp.setAttribute("opacity", "0");
+            palmHalo.setAttribute("opacity", "0");
+          } else if (mode === "sweet") {
+            oceanBannerText.textContent = "⚠️ 1.335B km³ Ocean ÷ 40,000 km³/yr = ~33,000+ Years";
+            marineLife.setAttribute("opacity", "0.2");
+            sweetStamp.setAttribute("opacity", "1");
+            palmHalo.setAttribute("opacity", "0");
+          } else {
+            oceanBannerText.textContent = "🥥 Palm filters coastal water + sun → Sealed, sweet, plastic-free!";
+            marineLife.setAttribute("opacity", "0.85");
+            sweetStamp.setAttribute("opacity", "0");
+            palmHalo.setAttribute("opacity", "0.35");
+          }
+        });
+      });
+
+      const palmSlider = document.getElementById("palm-slider");
+      const palmCountLbl = document.getElementById("palm-count-lbl");
+      const cocoPerYr = document.getElementById("coco-per-yr");
+      const bottlesSaved = document.getElementById("bottles-saved");
+      const shadeArea = document.getElementById("shade-area");
+      const cocoIconStack = document.getElementById("coco-icon-stack");
+
+      function updateCoconutStats() {
+        const palms = Number(palmSlider.value);
+        const coconuts = palms * 65;
+        palmCountLbl.textContent = palms;
+        cocoPerYr.textContent = coconuts.toLocaleString("en-US");
+        bottlesSaved.textContent = coconuts.toLocaleString("en-US");
+        shadeArea.textContent = (palms * 35).toLocaleString("en-US") + " m²";
+
+        const iconCount = Math.min(28, Math.max(2, Math.round(palms / 3.5)));
+        cocoIconStack.textContent = "🥥".repeat(iconCount) + (palms > 85 ? " ✨" : "");
+      }
+
+      palmSlider.addEventListener("input", updateCoconutStats);
+      updateCoconutStats();
+
+      /* ======================================================================
+         5. CHAPTER 3: CLARITY CANVAS & GIT-AM CHOICE PAIRS
+         ====================================================================== */
+      const claritySlider = document.getElementById("clarity-slider");
+      const clarityPct = document.getElementById("clarity-pct");
+      const clarityStatus = document.getElementById("clarity-status");
+      const policeTeams = document.getElementById("police-teams");
+      const canvas = document.getElementById("clarity-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const particles = Array.from({ length: 26 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.004,
+        vy: (Math.random() - 0.5) * 0.004,
+        badIcon: ["📱", "🗑️", "💨", "⏳", "😠"][i % 5],
+        goodIcon: ["📖", "🥥", "☀️", "🏛️", "⚽"][i % 5]
+      }));
+
+      function resizeClarityCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(280, Math.floor(rect.width));
+        canvas.height = Math.max(220, Math.floor(rect.height));
+      }
+
+      function drawClarityLoop() {
+        const clarity = Number(claritySlider.value) / 100;
+        const w = canvas.width;
+        const h = canvas.height;
+
+        // Smooth background shift from dark fog to sunlit sky
+        const r = Math.round(30 + clarity * 194);
+        const g = Math.round(41 + clarity * 201);
+        const b = Math.round(59 + clarity * 195);
+        ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+        ctx.fillRect(0, 0, w, h);
+
+        // Flowing alignment river / golden spiral when clarity rises
+        if (clarity > 0.25) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(217, 119, 6, " + (clarity * 0.75).toFixed(2) + ")";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 14) {
+            const y = h * 0.5 + Math.sin(x * 0.018 + Date.now() * 0.002) * (36 * clarity);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Particles transition from chaotic clutter to calm flowing good icons
+        ctx.font = "20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        particles.forEach((p, idx) => {
+          if (clarity < 0.5) {
+            p.x += p.vx * (1.8 - clarity);
+            p.y += p.vy * (1.8 - clarity);
+          } else {
+            p.x += 0.0025;
+            p.y += (0.5 + Math.sin(p.x * 8 + idx) * 0.22 - p.y) * 0.04;
+          }
+          if (p.x > 1.05) p.x = -0.05;
+          if (p.x < -0.05) p.x = 1.05;
+          if (p.y > 0.95 || p.y < 0.05) p.vy *= -1;
+
+          const isClear = idx / particles.length < clarity;
+          ctx.globalAlpha = isClear ? 0.95 : Math.max(0.25, 1 - clarity);
+          ctx.fillText(isClear ? p.goodIcon : p.badIcon, p.x * w, p.y * h);
+        });
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(drawClarityLoop);
+      }
+
+      function updateClarityLabels() {
+        const val = Number(claritySlider.value);
+        clarityPct.textContent = val + "%";
+        if (val < 35) {
+          clarityStatus.textContent = "🌫️ Knowing–Doing–Being Trapped";
+          policeTeams.textContent = "🛡️ Policing Teams: Overwhelmed";
+        } else if (val < 75) {
+          clarityStatus.textContent = "🌤️ Visible Harm Clearing";
+          policeTeams.textContent = "🛡️ Policing Teams: Shrinking";
+        } else {
+          clarityStatus.textContent = "☀️ Clear Living Spiral Aligned";
+          policeTeams.textContent = "🛡️ Policing Teams Needed: ZERO";
+        }
+      }
+
+      claritySlider.addEventListener("input", updateClarityLabels);
+      window.addEventListener("resize", resizeClarityCanvas);
+      resizeClarityCanvas();
+      updateClarityLabels();
+      requestAnimationFrame(drawClarityLoop);
+
+      // Git-Am Choice Pairs
+      const gitamPairs = document.getElementById("gitam-pairs");
+      const gitamData = {
+        choose: [
+          ["📖 Better Books", "→ 🧠 Clear Mind"],
+          ["🥥 Fresh Whole Food", "→ 💪 Vital Body"],
+          ["🏛️ Shared Libraries", "→ 🤝 Living Commons"]
+        ],
+        when: [
+          ["🌅 Morning Light", "→ 🎯 Deep Creation"],
+          ["🌤️ Midday Rhythm", "→ 🤝 Shared Work"],
+          ["🌙 Quiet Evening", "→ 😴 True Rest"]
+        ],
+        eliminate: [
+          ["📱 Toxic Doomscroll", "🚫 Sweep Away"],
+          ["🗑️ Single-Use Plastic", "🚫 Sweep Away"],
+          ["💨 Cruelty & Waste", "🚫 Sweep Away"]
+        ]
+      };
+
+      function renderGitAm(key) {
+        gitamPairs.innerHTML = "";
+        gitamData[key].forEach((pair) => {
+          const card = document.createElement("div");
+          card.className = "pair-card";
+          card.innerHTML = "<span>" + pair[0] + "</span><span>" + pair[1] + "</span>";
+          gitamPairs.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll("[data-gitam]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-gitam]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGitAm(btn.getAttribute("data-gitam"));
+        });
+      });
+      renderGitAm("choose");
+
+      /* ======================================================================
+         6. CHAPTER 4: 100 -> 10 -> 1 AMPLIFICATION FOREST
+         ====================================================================== */
+      const forestSvg = document.getElementById("forest-svg");
+      const slStartTeams = document.getElementById("sl-start-teams");
+      const slAmpRate = document.getElementById("sl-amp-rate");
+      const lblStartTeams = document.getElementById("lbl-start-teams");
+      const lblAmpRate = document.getElementById("lbl-amp-rate");
+      const fPeople = document.getElementById("f-people");
+      const fTeams = document.getElementById("f-teams");
+      const fBuilders = document.getElementById("f-builders");
+      const fCatalysts = document.getElementById("f-catalysts");
+
+      let currentLeap = 3;
+
+      function fmtCompact(n) {
+        if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
+        if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+        if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+        return String(Math.round(n));
+      }
+
+      function renderForest() {
+        const startTeams = Number(slStartTeams.value);
+        const amp = Number(slAmpRate.value);
+        lblStartTeams.textContent = startTeams;
+        lblAmpRate.textContent = amp + "x";
+
+        const teams = startTeams * Math.pow(amp, currentLeap);
+        const people = teams * 100;
+        const builders = teams * 10;
+        const catalysts = teams * 1;
+
+        fPeople.textContent = fmtCompact(people);
+        fTeams.textContent = fmtCompact(teams);
+        fBuilders.textContent = fmtCompact(builders);
+        fCatalysts.textContent = fmtCompact(catalysts);
+
+        // Draw dynamic SVG Sprouting Grove Constellation
+        const nodeCount = Math.min(72, 6 + currentLeap * 18 + Math.round(startTeams / 40));
+        let svgParts = [
+          '<line x1="60" y1="248" x2="700" y2="248" stroke="#15803d" stroke-width="4" stroke-linecap="round" opacity="0.4" />',
+          '<path d="M380 248 L380 140" stroke="#78350f" stroke-width="10" stroke-linecap="round" />'
+        ];
+
+        // Concentric Leap Rings
+        for (let r = 1; r <= currentLeap + 1; r++) {
+          svgParts.push(
+            '<circle cx="380" cy="140" r="' + (r * 34) + '" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.35" />'
+          );
+        }
+
+        // Branching Nodes
+        for (let i = 0; i < nodeCount; i++) {
+          const angle = (i / nodeCount) * Math.PI * 1.45 - Math.PI * 1.22;
+          const dist = 36 + ((i * 37) % (38 + currentLeap * 42));
+          const x = 380 + Math.cos(angle) * dist * 1.55;
+          const y = 165 + Math.sin(angle) * dist * 0.88;
+          const color = i % 3 === 0 ? "#15803d" : i % 3 === 1 ? "#0284c7" : "#d97706";
+          const radius = i % 5 === 0 ? 7 : 4.5;
+
+          svgParts.push('<line x1="380" y1="150" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1.2" opacity="0.28" />');
+          svgParts.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" fill="' + color + '" opacity="0.88" />');
+        }
+
+        // Center Seed Badge
+        svgParts.push('<circle cx="380" cy="148" r="22" fill="#ffffff" stroke="#15803d" stroke-width="3" />');
+        svgParts.push('<text x="380" y="155" text-anchor="middle" font-size="18">' + ["🌱", "🌿", "🌳", "🌍"][currentLeap] + '</text>');
+
+        forestSvg.innerHTML = svgParts.join("");
+      }
+
+      document.querySelectorAll("[data-leap]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-leap]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentLeap = Number(btn.getAttribute("data-leap"));
+          renderForest();
+        });
+      });
+
+      slStartTeams.addEventListener("input", renderForest);
+      slAmpRate.addEventListener("input", renderForest);
+      renderForest();
+
+      /* ======================================================================
+         7. CHAPTER 5: THE UNSEEN COMPASS (REBALANCE LEVER)
+         ====================================================================== */
+      const rebalanceSlider = document.getElementById("rebalance-slider");
+      const rebalanceLbl = document.getElementById("rebalance-lbl");
+      const bNoise1 = document.getElementById("b-noise-1");
+      const bNoise2 = document.getElementById("b-noise-2");
+      const bFund = document.getElementById("b-fund");
+      const bInvest = document.getElementById("b-invest");
+      const bGrow = document.getElementById("b-grow");
+
+      function updateCompass() {
+        const pct = Number(rebalanceSlider.value);
+        const t = pct / 100;
+
+        rebalanceLbl.textContent = pct < 35
+          ? pct + "% Today's Blind Focus"
+          : pct < 70
+            ? pct + "% Transitioning"
+            : pct + "% Relevant Earth-First";
+
+        // Shrink noise bubbles, grow relevant Earth-first bubbles
+        bNoise1.setAttribute("r", (76 - t * 44).toFixed(1));
+        bNoise2.setAttribute("r", (48 - t * 28).toFixed(1));
+        bFund.setAttribute("r", (24 + t * 34).toFixed(1));
+        bInvest.setAttribute("r", (24 + t * 38).toFixed(1));
+        bGrow.setAttribute("r", (24 + t * 36).toFixed(1));
+      }
+
+      rebalanceSlider.addEventListener("input", updateCompass);
+      updateCompass();
+
+      /* ======================================================================
+         8. CHAPTER 6: REMOTE VILLAGE MAP, SKILL GPS, BREATH & SIP STUDIO
+         ====================================================================== */
+      // 8a. Remote-Village Contrast Toggles
+      document.querySelectorAll("[data-village-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isActive = btn.classList.toggle("active");
+          const pinId = "pin-" + btn.getAttribute("data-village-pin");
+          const pinEl = document.getElementById(pinId);
+          if (pinEl) pinEl.style.opacity = isActive ? "1" : "0.14";
+        });
+      });
+
+      // 8b. Unstuck Skill GPS Pathfinder
+      const gpsSvg = document.getElementById("gps-svg");
+      const skillPaths = {
+        garden: [
+          { icon: "🌱", title: "1. Start (5m)", sub: "1 Pot + Soil" },
+          { icon: "💧", title: "2. Next Step", sub: "Daily Water" },
+          { icon: "🍅", title: "3. Make Useful", sub: "Fresh Harvest" },
+          { icon: "🤝", title: "4. Show 1 Neighbor", sub: "Share Seeds" }
+        ],
+        ai: [
+          { icon: "📱", title: "1. Start (5m)", sub: "Ask 1 Clear Goal" },
+          { icon: "🎨", title: "2. Next Step", sub: "Draft a Poster" },
+          { icon: "🛠️", title: "3. Make Useful", sub: "Local Mini-App" },
+          { icon: "🤝", title: "4. Show 1 Neighbor", sub: "Teach Prompting" }
+        ],
+        solar: [
+          { icon: "🔧", title: "1. Start (5m)", sub: "Check 1 Cable" },
+          { icon: "☀️", title: "2. Next Step", sub: "Clean & Test Panel" },
+          { icon: "💡", title: "3. Make Useful", sub: "Fix Village Lamp" },
+          { icon: "🤝", title: "4. Show 1 Neighbor", sub: "Pass Tool Kit" }
+        ],
+        health: [
+          { icon: "🌬️", title: "1. Start (5m)", sub: "1 Deep Breath" },
+          { icon: "💧", title: "2. Next Step", sub: "Hourly Water Sip" },
+          { icon: "🥥", title: "3. Make Useful", sub: "Fresh Simple Meal" },
+          { icon: "🤝", title: "4. Show 1 Neighbor", sub: "Walk Together" }
+        ]
+      };
+
+      function renderSkillGPS(key) {
+        const steps = skillPaths[key] || skillPaths.garden;
+        const xs = [95, 285, 475, 665];
+        let parts = [
+          '<path d="M95 72 Q190 42 285 72 T475 72 T665 72" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="8 6" opacity="0.55" />'
+        ];
+        steps.forEach((st, i) => {
+          const x = xs[i];
+          const fill = i === 0 ? "#e0f2fe" : i === 3 ? "#dcfce7" : "#fef3c7";
+          const stroke = i === 0 ? "#0284c7" : i === 3 ? "#15803d" : "#d97706";
+          parts.push('<circle cx="' + x + '" cy="72" r="36" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3" />');
+          parts.push('<text x="' + x + '" y="80" text-anchor="middle" font-size="26">' + st.icon + '</text>');
+          parts.push('<text class="text-sub" x="' + x + '" y="126" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">' + st.title + '</text>');
+          parts.push('<text class="text-desc" x="' + x + '" y="143" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">' + st.sub + '</text>');
+        });
+        gpsSvg.innerHTML = parts.join("");
+      }
+
+      document.querySelectorAll("[data-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-skill]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSkillGPS(btn.getAttribute("data-skill"));
+        });
+      });
+      renderSkillGPS("garden");
+
+      // 8c. Hourly Deep Breath Pacer (Inhale 4s · Hold 2s · Exhale 6s = 12s cycle)
+      const sunArcDots = document.getElementById("sun-arc-dots");
+      if (sunArcDots) {
+        let dots = "";
+        for (let i = 0; i < 12; i++) {
+          const t = i / 11;
+          const x = 26 + t * 248;
+          const y = 42 - Math.sin(t * Math.PI) * 24;
+          dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" />';
+        }
+        sunArcDots.innerHTML = dots;
+      }
+
+      const btnBreathToggle = document.getElementById("btn-breath-toggle");
+      const breathHalo = document.getElementById("breath-halo");
+      const breathCore = document.getElementById("breath-core");
+      const breathPhaseLbl = document.getElementById("breath-phase-lbl");
+      const ball1 = document.getElementById("ball-1");
+      const ball2 = document.getElementById("ball-2");
+      const ball3 = document.getElementById("ball-3");
+
+      let breathPlaying = true;
+      let breathElapsed = 0;
+      let lastBreathTs = performance.now();
+
+      btnBreathToggle.addEventListener("click", () => {
+        breathPlaying = !breathPlaying;
+        btnBreathToggle.textContent = breathPlaying ? "⏸️ Pause" : "▶️ Play";
+        btnBreathToggle.classList.toggle("paused", !breathPlaying);
+        lastBreathTs = performance.now();
+      });
+
+      function tickBreath(now) {
+        if (breathPlaying) {
+          breathElapsed = (breathElapsed + (now - lastBreathTs) / 1000) % 12;
+        }
+        lastBreathTs = now;
+
+        let scale = 0;
+        let phaseText = "";
+        if (breathElapsed < 4) {
+          scale = breathElapsed / 4; // 0 -> 1
+          phaseText = "🌬️ Inhale · " + Math.ceil(4 - breathElapsed) + "s";
+        } else if (breathElapsed < 6) {
+          scale = 1;
+          phaseText = "✨ Hold · " + Math.ceil(6 - breathElapsed) + "s";
+        } else {
+          scale = 1 - (breathElapsed - 6) / 6; // 1 -> 0
+          phaseText = "🍃 Exhale · " + Math.ceil(12 - breathElapsed) + "s";
+        }
+
+        breathHalo.setAttribute("r", (38 + scale * 28).toFixed(1));
+        breathCore.setAttribute("r", (24 + scale * 18).toFixed(1));
+        const liftY = 160 - scale * 44;
+        ball1.setAttribute("cy", liftY.toFixed(1));
+        ball2.setAttribute("cy", (184 - scale * 18).toFixed(1));
+        ball3.setAttribute("cy", liftY.toFixed(1));
+        breathPhaseLbl.textContent = phaseText;
+
+        requestAnimationFrame(tickBreath);
+      }
+      requestAnimationFrame(tickBreath);
+
+      // 8d. Regular Water Sip Rhythm (8 Drops)
+      const dropBar = document.getElementById("drop-bar");
+      const sipCountLbl = document.getElementById("sip-count-lbl");
+      const waterFillRect = document.getElementById("water-fill-rect");
+      const sipMoodIcon = document.getElementById("sip-mood-icon");
+      const hydrationState = document.getElementById("hydration-state");
+      let currentSips = 5;
+
+      function renderDrops() {
+        dropBar.innerHTML = "";
+        for (let i = 1; i <= 8; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "drop-btn" + (i <= currentSips ? " filled" : "");
+          btn.textContent = "💧";
+          btn.setAttribute("aria-label", "Hour " + i + " water sip");
+          btn.addEventListener("click", () => {
+            currentSips = (i === currentSips) ? Math.max(0, i - 1) : i;
+            renderDrops();
+          });
+          dropBar.appendChild(btn);
+        }
+
+        const ratio = currentSips / 8;
+        sipCountLbl.textContent = currentSips + " / 8 Sips";
+        const fillH = Math.round(ratio * 136);
+        waterFillRect.setAttribute("y", String(150 - fillH));
+        waterFillRect.setAttribute("height", String(fillH));
+
+        if (currentSips <= 2) {
+          sipMoodIcon.textContent = "😵‍💫";
+          hydrationState.textContent = "🌫️ Dry & Foggy (1–3% loss)";
+        } else if (currentSips <= 5) {
+          sipMoodIcon.textContent = "🙂";
+          hydrationState.textContent = "🌤️ Steady & Clearing";
+        } else {
+          sipMoodIcon.textContent = "😄";
+          hydrationState.textContent = "💧 Bright, Clear & Energized";
+        }
+      }
+      renderDrops();
+
+      /* ======================================================================
+         9. CHAPTER 7: 4-LAYER PLANETARY DEVELOPMENT PLANNER
+         ====================================================================== */
+      const layerState = {
+        1: { on: true, val: 90 },
+        2: { on: true, val: 85 },
+        3: { on: true, val: 80 },
+        4: { on: true, val: 85 }
+      };
+
+      const planScoreArc = document.getElementById("plan-score-arc");
+      const planScorePct = document.getElementById("plan-score-pct");
+      const planStatusTitle = document.getElementById("plan-status-title");
+
+      function updatePlanner() {
+        let total = 0;
+        for (let i = 1; i <= 4; i++) {
+          const st = layerState[i];
+          const eff = st.on ? st.val : 0;
+          total += eff;
+
+          const card = document.querySelector('.layer-card[data-layer="' + i + '"]');
+          const toggleBtn = document.querySelector('[data-toggle-layer="' + i + '"]');
+          const pctEl = document.getElementById("lpct-" + i);
+          const ringEl = document.getElementById("ring-l" + i);
+          const badgeEl = document.getElementById("sb-" + i);
+
+          if (card) card.classList.toggle("active", st.on);
+          if (toggleBtn) toggleBtn.textContent = st.on ? "ON" : "OFF";
+          if (pctEl) pctEl.textContent = eff + "%";
+          if (ringEl) ringEl.style.opacity = st.on ? (0.28 + (eff / 100) * 0.72).toFixed(2) : "0.10";
+          if (badgeEl) badgeEl.classList.toggle("lit", eff >= 45);
+        }
+
+        const avg = Math.round(total / 4);
+        planScorePct.textContent = avg + "%";
+        const circ = 251.3;
+        planScoreArc.setAttribute("stroke-dashoffset", (circ * (1 - avg / 100)).toFixed(1));
+        planScoreArc.setAttribute("stroke", avg < 40 ? "#c2410c" : avg < 75 ? "#d97706" : "#15803d");
+
+        if (avg < 40) {
+          planStatusTitle.textContent = "📡 Connected Yet Stuck";
+        } else if (avg < 75) {
+          planStatusTitle.textContent = "🌱 Awakening & Building Rhythm";
+        } else {
+          planStatusTitle.textContent = "🌍 Breathing, Hydrated, Skilled & Thriving";
+        }
+      }
+
+      document.querySelectorAll("[data-toggle-layer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-toggle-layer"));
+          layerState[id].on = !layerState[id].on;
+          updatePlanner();
+        });
+      });
+
+      document.querySelectorAll("[data-slider-layer]").forEach((sl) => {
+        sl.addEventListener("input", () => {
+          const id = Number(sl.getAttribute("data-slider-layer"));
+          layerState[id].val = Number(sl.value);
+          if (layerState[id].val > 0) layerState[id].on = true;
+          updatePlanner();
+        });
+      });
+
+      updatePlanner();
+    })();
+  </script>
+</body>
+</html>
