@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Age-40 Awakening: Biological Checkpoint, Cognitive Ripening &amp; The 0→40→100+ Blossoming Architecture</title>
+
+  <!-- Google Fonts: Inter for crisp scientific UI, Playfair Display for contemplative editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: '#faf8f5',
+            midnight: '#0b1120',
+            saffron: '#d97706',
+            emeraldBrand: '#059669',
+            cobalt: '#2563eb',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom editorial styling, smooth range sliders, SVG animations, and print rules */
+    :root {
+      --bg-surface: #faf8f5;
+      --text-primary: #0f172a;
+    }
+    .dark {
+      --bg-surface: #0b1120;
+      --text-primary: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated pulse for key SVG nodes */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    .dark input[type="range"].custom-slider {
+      background: #334155;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #d97706;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Hide scrollbar for horizontal nav pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print / Save as PDF clean formatting */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      section { break-inside: avoid-page; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased transition-colors duration-300 bg-[#faf8f5] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY NAVIGATION BAR & CONTROLS                                      -->
+  <!-- ===================================================================== -->
+  <header class="no-print sticky top-0 z-50 backdrop-blur-md bg-[#faf8f5]/90 dark:bg-[#0b1120]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-emerald-600 flex items-center justify-center text-white font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            40
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-serif font-bold text-sm tracking-tight text-slate-900 dark:text-white leading-tight">The Age-40 Awakening</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">0 → 40 → 100+ Architecture</div>
+          </div>
+        </a>
+
+        <!-- Scrollable Module Pills -->
+        <nav aria-label="Module Navigation" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <a href="#hero" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-amber-100/80 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-500/30 transition">1. Runway</a>
+          <a href="#waves" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">2. Molecular Waves</a>
+          <a href="#cognition" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">3. Cognitive Ripening</a>
+          <a href="#simulator" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">4. 0→100+ Simulator</a>
+          <a href="#vivekananda" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">5. Vivekananda Paradox</a>
+          <a href="#pillars" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">6. 6 Pillars &amp; Audit</a>
+          <a href="#timeline" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">7. 0→100+ Timeline</a>
+        </nav>
+
+        <!-- Actions: Print & Theme Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.print()" title="Print or Save as PDF" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span class="hidden md:inline">Print / PDF</span>
+          </button>
+          <button id="themeToggle" aria-label="Toggle Light/Dark Mode" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <!-- Sun icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-20">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: HERO & THE 0→40→100+ RUNWAY METAPHOR                        -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="scroll-mt-24">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#0f172a] to-indigo-950 text-white p-6 sm:p-10 lg:p-14 shadow-xl border border-slate-800">
+        <!-- Decorative ambient glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Interactive Scientific &amp; Contemplative Report
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] mb-5">
+            The Age-40 Awakening
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 mt-1 text-2xl sm:text-4xl font-medium">
+              Biological Checkpoint, Cognitive Ripening &amp; The 0→40→100+ Blossoming Architecture
+            </span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mb-8">
+            Age 40 is neither the beginning of inevitable decline nor a tragic endpoint. It is a built-in <strong class="text-amber-300">Wonder Aspect</strong>—a biological alert and conscious gear-shift. From 0 to 40, a human builds the vessel and accelerates down the runway. When awakened at 40 with biological, psychological, and contemplative mastery, the body rebalances old age decades in advance—transforming 40 to 100+ into a soaring era of world-mastery, vitality, and compounding contribution.
+          </p>
+        </div>
+
+        <!-- Animated SVG: The 0 -> 40 -> 100+ Escape Velocity & Blossoming Arc -->
+        <div class="relative z-10 mt-4 rounded-2xl bg-slate-950/60 border border-slate-800/90 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Visual Model: The 0 → 40 → 100+ Runway &amp; Blossoming Arc</span>
+            <div class="flex items-center gap-4 text-xs">
+              <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>0–40: Runway &amp; Foundation</span>
+              <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>40–100+: Awakened Blossoming</span>
+              <span class="flex items-center gap-1.5 text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>Unawakened Burnout</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 920 270" class="w-full h-auto" role="img" aria-label="0 to 40 to 100+ Escape Velocity and Blossoming Arc">
+            <defs>
+              <linearGradient id="runwayGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="40%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+              <linearGradient id="areaAwakened" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Grid lines -->
+            <g stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="60" y1="40" x2="880" y2="40" />
+              <line x1="60" y1="100" x2="880" y2="100" />
+              <line x1="60" y1="160" x2="880" y2="160" />
+              <line x1="60" y1="220" x2="880" y2="220" />
+            </g>
+
+            <!-- Vertical Age 40 Checkpoint Line -->
+            <line x1="388" y1="28" x2="388" y2="225" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 5" />
+            <rect x="312" y="10" width="152" height="22" rx="11" fill="#d97706" />
+            <text x="388" y="25" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">AGE 40: AWAKENING</text>
+
+            <!-- Unawakened Burnout Path (dashed rose) -->
+            <path d="M 388 145 C 480 155, 560 190, 680 208 C 760 218, 820 220, 880 220" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.8" />
+            <text x="720" y="196" fill="#fda4af" font-size="11" font-weight="500">Unawakened Drift / Burnout</text>
+
+            <!-- Awakened Area Fill -->
+            <path d="M 60 220 C 160 215, 270 190, 388 145 C 510 95, 660 55, 880 38 L 880 220 Z" fill="url(#areaAwakened)" />
+
+            <!-- Main Runway -> Liftoff Curve -->
+            <path d="M 60 220 C 160 215, 270 190, 388 145 C 510 95, 660 55, 880 38" fill="none" stroke="url(#runwayGrad)" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Key Milestone Nodes -->
+            <!-- Age 0 -->
+            <circle cx="60" cy="220" r="5" fill="#38bdf8" />
+            <text x="60" y="242" text-anchor="middle" fill="#94a3b8" font-size="11">Age 0</text>
+            <text x="60" y="256" text-anchor="middle" fill="#64748b" font-size="10">Foundation</text>
+
+            <!-- Age 20 -->
+            <circle cx="224" cy="196" r="5" fill="#60a5fa" />
+            <text x="224" y="242" text-anchor="middle" fill="#94a3b8" font-size="11">Age 20</text>
+            <text x="224" y="256" text-anchor="middle" fill="#64748b" font-size="10">Acceleration</text>
+
+            <!-- Age 40 Pulsing Node -->
+            <circle cx="388" cy="145" r="14" fill="#f59e0b" class="svg-pulse" />
+            <circle cx="388" cy="145" r="7" fill="#fbbf24" stroke="#ffffff" stroke-width="2" />
+            <text x="388" y="242" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">Age 40</text>
+            <text x="388" y="256" text-anchor="middle" fill="#fcd34d" font-size="10">Vivekananda Checkpoint</text>
+
+            <!-- Age 60 -->
+            <circle cx="552" cy="92" r="5.5" fill="#34d399" />
+            <text x="552" y="242" text-anchor="middle" fill="#94a3b8" font-size="11">Age 60</text>
+            <text x="552" y="256" text-anchor="middle" fill="#6ee7b7" font-size="10">Wave-2 Balanced</text>
+
+            <!-- Age 80 -->
+            <circle cx="716" cy="56" r="5.5" fill="#10b981" />
+            <text x="716" y="242" text-anchor="middle" fill="#94a3b8" font-size="11">Age 80</text>
+            <text x="716" y="256" text-anchor="middle" fill="#6ee7b7" font-size="10">Peak Mentorship</text>
+
+            <!-- Age 100+ -->
+            <circle cx="880" cy="38" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+            <text x="875" y="242" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">Age 100+</text>
+            <text x="865" y="256" text-anchor="middle" fill="#6ee7b7" font-size="10">Centenarian Radiance</text>
+
+            <!-- Labels inside chart -->
+            <text x="200" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11" font-style="italic">Building Runway Speed (0–40)</text>
+            <text x="640" y="34" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">Compounding World-Mastery &amp; Contribution (40–100+)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4 Executive Thesis Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold mb-3">01</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-1.5">The Biological Alert</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Aging is nonlinear. Around age 44, a universal molecular shift signals the body to transition from youthful autopilot to deliberate stewardship—giving a 16-year head start before the age-60 wave.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold mb-3">02</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-1.5">The Cognitive Ripening</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            While raw speed peaks in the 20s, emotional intelligence, pattern synthesis, and crystallized world-wisdom peak across the 40s, 50s, 60s, and beyond—multiplying real-world leverage.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold mb-3">03</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-1.5">The Vivekananda Paradox</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Swami Vivekananda's passing at 39 reveals what happens when extraordinary spiritual and mental intensity outpaces physiological recovery. Awakening at 40 unites genius with biological pacing.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold mb-3">04</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-1.5">The Centenarian Horizon</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Once awakened at 40, crossing 100+ in vitality becomes an engineered trajectory. Every subsequent decade compounds wisdom, mentorship, and borderless service to humanity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: SCIENTIFIC MODEL 1 — THE TWO NONLINEAR MOLECULAR WAVES      -->
+    <!-- ===================================================================== -->
+    <section id="waves" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Module 02 • Stanford Medicine / Nature Aging (2024)</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">The Two Nonlinear Molecular Waves &amp; Organ-Clock Alerts</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          Tracking over <strong>135,000 molecules and microbes</strong> (RNA, proteins, metabolites, and microbiome) across ages 25–75, Stanford researchers (Shen, Snyder et al.) discovered that human aging does not happen gradually—it surges in two dramatic crests around <strong>Age 44</strong> and <strong>Age 60</strong>, occurring in <em>both men and women</em>.
+        </p>
+      </div>
+
+      <!-- Wave Graph Card -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-semibold text-slate-900 dark:text-white">Nonlinear Molecular Dysregulation Crest (Ages 25–85)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Wave 1 (~44) acts as an early-warning calibration window 16 years before Wave 2 (~60).</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Universal: Both Men &amp; Women</span>
+        </div>
+
+        <svg viewBox="0 0 900 280" class="w-full h-auto" role="img" aria-label="Nonlinear Molecular Waves at Age 44 and Age 60">
+          <defs>
+            <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d97706" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#d97706" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background grid -->
+          <g stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1">
+            <line x1="60" y1="40" x2="860" y2="40" />
+            <line x1="60" y1="100" x2="860" y2="100" />
+            <line x1="60" y1="160" x2="860" y2="160" />
+            <line x1="60" y1="220" x2="860" y2="220" />
+          </g>
+
+          <!-- Highlighted Calibration Window (40-48) -->
+          <rect x="260" y="30" width="110" height="190" fill="#f59e0b" opacity="0.1" rx="8" />
+          <text x="315" y="48" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">WAVE 1 (~44)</text>
+
+          <!-- Highlighted Wave 2 Window (56-64) -->
+          <rect x="480" y="30" width="110" height="190" fill="#2563eb" opacity="0.1" rx="8" />
+          <text x="535" y="48" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">WAVE 2 (~60)</text>
+
+          <!-- Wave Curve Area -->
+          <path d="M 60 212 C 140 210, 210 202, 260 175 C 290 148, 305 78, 315 72 C 325 78, 345 148, 390 178 C 435 198, 465 182, 495 145 C 515 110, 525 58, 535 54 C 545 58, 565 125, 610 165 C 680 198, 760 206, 860 210 L 860 220 L 60 220 Z" fill="url(#waveFill)" />
+
+          <!-- Wave Curve Stroke -->
+          <path d="M 60 212 C 140 210, 210 202, 260 175 C 290 148, 305 78, 315 72 C 325 78, 345 148, 390 178 C 435 198, 465 182, 495 145 C 515 110, 525 58, 535 54 C 545 58, 565 125, 610 165 C 680 198, 760 206, 860 210" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Peak 1 Marker -->
+          <circle cx="315" cy="72" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+          <!-- Peak 2 Marker -->
+          <circle cx="535" cy="54" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+
+          <!-- X-Axis Age Labels -->
+          <g fill="currentColor" class="text-slate-500 dark:text-slate-400" font-size="11" text-anchor="middle">
+            <text x="60" y="242">25</text>
+            <text x="193" y="242">35</text>
+            <text x="260" y="242" font-weight="700" fill="#d97706">40</text>
+            <text x="315" y="242" font-weight="700" fill="#d97706">44</text>
+            <text x="400" y="242">50</text>
+            <text x="535" y="242" font-weight="700" fill="#2563eb">60</text>
+            <text x="668" y="242">70</text>
+            <text x="800" y="242">80</text>
+            <text x="860" y="242">85</text>
+          </g>
+
+          <!-- Annotations -->
+          <text x="160" y="128" fill="#d97706" font-size="11" font-weight="600">Lipids, Alcohol/Caffeine,</text>
+          <text x="160" y="143" fill="#d97706" font-size="11">Cardio &amp; Skin/Muscle</text>
+
+          <text x="625" y="96" fill="#2563eb" font-size="11" font-weight="600">Immune Shield, Glucose,</text>
+          <text x="625" y="111" fill="#2563eb" font-size="11">Kidneys &amp; Vascular</text>
+        </svg>
+
+        <!-- Organ Clock Highlight Banner -->
+        <div class="mt-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-4 flex flex-col md:flex-row items-start md:items-center gap-4">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-serif font-bold text-lg">1/5</div>
+          <div class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong class="text-slate-900 dark:text-white">Stanford Plasma Proteome Organ-Clock Finding:</strong> Human organs do not age at the same speed—roughly <strong>1 in 5 adults over 50</strong> has at least one organ aging significantly faster than the rest of their body. By treating <strong>Age 40</strong> as your early-warning radar, you detect and rebalance vulnerable systems before Wave 2 arrives at 60.
+          </div>
+        </div>
+
+        <!-- Clickable Anatomical / System Nodes -->
+        <div class="mt-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Interactive System Explorer — Click any organ system to inspect its Age-40 Alert &amp; Strategy:</div>
+          <div id="organButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <!-- Buttons populated cleanly via JS -->
+          </div>
+
+          <!-- Dynamic Organ Insight Panel -->
+          <div id="organPanel" class="mt-4 rounded-2xl bg-gradient-to-br from-amber-50/70 to-white dark:from-slate-800/80 dark:to-slate-900 border border-amber-200/80 dark:border-slate-700 p-5 sm:p-6 transition-all">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: SCIENTIFIC MODEL 2 — COGNITIVE RIPENING & MATURITY CURVE    -->
+    <!-- ===================================================================== -->
+    <section id="cognition" class="scroll-mt-24">
+      <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Module 03 • MIT / Harvard Cognitive Lifespan Research</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Cognitive Ripening &amp; The Maturity Curve</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+            Based on Hartshorne &amp; Germine's landmark research on nearly 50,000 participants: different mental faculties peak at entirely different decades. Age 40 marks the crossover from <em>raw speed</em> to <em>deep world-mastery and compounding leverage</em>.
+          </p>
+        </div>
+
+        <!-- Overlay Toggle Buttons -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1 shrink-0">
+          <button onclick="setCogMode('all')" id="cogBtn-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">All Curves</button>
+          <button onclick="setCogMode('speed')" id="cogBtn-speed" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Raw Speed (0–40)</button>
+          <button onclick="setCogMode('wisdom')" id="cogBtn-wisdom" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">World Mastery (40–100+)</button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+        <svg viewBox="0 0 900 300" class="w-full h-auto" role="img" aria-label="Cognitive Ripening and Societal Leverage Curves">
+          <!-- Grid -->
+          <g stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" stroke-dasharray="4 4">
+            <line x1="60" y1="40" x2="860" y2="40" />
+            <line x1="60" y1="100" x2="860" y2="100" />
+            <line x1="60" y1="160" x2="860" y2="160" />
+            <line x1="60" y1="220" x2="860" y2="220" />
+          </g>
+
+          <!-- Age 40 Crossover Line -->
+          <line x1="380" y1="25" x2="380" y2="245" stroke="#d97706" stroke-width="2" stroke-dasharray="5 5" />
+          <text x="380" y="18" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">AGE 40 CROSSOVER</text>
+
+          <!-- Curve 1: Raw Processing Speed (Peaks 20s) -->
+          <g id="curve-speed" class="transition-opacity duration-300">
+            <path d="M 60 220 C 130 120, 180 65, 220 62 C 280 60, 380 115, 540 165 C 680 198, 780 210, 860 218" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="215" y="50" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">Raw Processing Speed (Peaks ~20s)</text>
+          </g>
+
+          <!-- Curve 2: Emotional Recognition & Social Intelligence (Peaks 40-60) -->
+          <g id="curve-eq" class="transition-opacity duration-300">
+            <path d="M 60 235 C 180 200, 300 115, 420 92 C 510 78, 590 86, 680 108 C 760 128, 820 140, 860 148" fill="none" stroke="#2563eb" stroke-width="3.5" />
+            <text x="510" y="72" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="600">Emotional &amp; Social Intelligence (40–60 Plateau)</text>
+          </g>
+
+          <!-- Curve 3: Crystallized Intelligence & World Wisdom (Rises through 70s+) -->
+          <g id="curve-wisdom" class="transition-opacity duration-300">
+            <path d="M 60 240 C 200 225, 340 170, 480 115 C 600 72, 720 58, 860 56" fill="none" stroke="#d97706" stroke-width="3.5" />
+            <text x="745" y="46" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">Crystallized World Wisdom (50s–80s+)</text>
+          </g>
+
+          <!-- Curve 4: Net Societal Contribution & Leverage (Explodes after 40 when biology is balanced) -->
+          <g id="curve-leverage" class="transition-opacity duration-300">
+            <path d="M 60 244 C 220 240, 320 215, 380 185 C 480 132, 620 68, 860 32" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+            <circle cx="860" cy="32" r="6" fill="#059669" />
+            <text x="735" y="24" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">Net Contribution &amp; Leverage (Awakened)</text>
+          </g>
+
+          <!-- X-Axis Ages -->
+          <g fill="currentColor" class="text-slate-500 dark:text-slate-400" font-size="11" text-anchor="middle">
+            <text x="60" y="268">Age 0</text>
+            <text x="220" y="268">Age 20</text>
+            <text x="380" y="268" font-weight="700" fill="#d97706">Age 40</text>
+            <text x="540" y="268">Age 60</text>
+            <text x="700" y="268">Age 80</text>
+            <text x="860" y="268" font-weight="700" fill="#059669">Age 100+</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: INTERACTIVE SIMULATOR — THE AGE-40 CALIBRATION ENGINE       -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="scroll-mt-24">
+      <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Module 04 • Interactive Simulation Lab</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">The Age-40 Calibration Engine (0→100+ Trajectory)</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+            Adjust the 5 biological and conscious calibration levers below to see how an Age-40 awakening softens the Wave-44 and Wave-60 cliffs, extends vital healthspan past 100 years, and multiplies post-40 contribution.
+          </p>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="applySimPreset(25, 20, 30, 15, 35)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">Unawakened Drift</button>
+          <button onclick="applySimPreset(75, 70, 75, 70, 80)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition">Balanced Awakening</button>
+          <button onclick="applySimPreset(94, 92, 95, 90, 98)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">Centenarian Master</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders Column -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <h3 class="font-semibold text-slate-900 dark:text-white text-sm uppercase tracking-wider">5 Calibration Levers</h3>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="sim-metabolic" class="font-medium text-slate-700 dark:text-slate-300">1. Metabolic &amp; Whole-Food Rhythm</label>
+              <span id="val-metabolic" class="font-bold text-amber-600 dark:text-amber-400">78</span>
+            </div>
+            <input id="sim-metabolic" type="range" min="0" max="100" value="78" class="w-full custom-slider" oninput="updateSimulator()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="sim-strength" class="font-medium text-slate-700 dark:text-slate-300">2. Strength &amp; Zone-2 Endurance Reserve</label>
+              <span id="val-strength" class="font-bold text-amber-600 dark:text-amber-400">74</span>
+            </div>
+            <input id="sim-strength" type="range" min="0" max="100" value="74" class="w-full custom-slider" oninput="updateSimulator()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="sim-sleep" class="font-medium text-slate-700 dark:text-slate-300">3. Deep Sleep &amp; Nervous System Pacing</label>
+              <span id="val-sleep" class="font-bold text-amber-600 dark:text-amber-400">80</span>
+            </div>
+            <input id="sim-sleep" type="range" min="0" max="100" value="80" class="w-full custom-slider" oninput="updateSimulator()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="sim-biomarker" class="font-medium text-slate-700 dark:text-slate-300">4. Preventive Biomarker Awareness</label>
+              <span id="val-biomarker" class="font-bold text-amber-600 dark:text-amber-400">72</span>
+            </div>
+            <input id="sim-biomarker" type="range" min="0" max="100" value="72" class="w-full custom-slider" oninput="updateSimulator()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <label for="sim-purpose" class="font-medium text-slate-700 dark:text-slate-300">5. Conscious Purpose &amp; Daily Contribution</label>
+              <span id="val-purpose" class="font-bold text-amber-600 dark:text-amber-400">85</span>
+            </div>
+            <input id="sim-purpose" type="range" min="0" max="100" value="85" class="w-full custom-slider" oninput="updateSimulator()" />
+          </div>
+        </div>
+
+        <!-- Live Chart & KPIs Column -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <!-- 4 Live KPI Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Vital Healthspan</div>
+              <div id="kpi-healthspan" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">96 yrs</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Wave-60 Buffer</div>
+              <div id="kpi-buffer" class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-0.5">78%</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Wisdom Leverage</div>
+              <div id="kpi-leverage" class="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">4.2x</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/70 dark:border-slate-700/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Impact Index</div>
+              <div id="kpi-impact" class="text-2xl font-bold text-slate-900 dark:text-white mt-0.5">860</div>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Trajectory Chart -->
+          <svg id="simSvg" viewBox="0 0 640 240" class="w-full h-auto" role="img" aria-label="Dynamic 0 to 100+ Vitality Trajectory">
+            <!-- Grid -->
+            <g stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="45" y1="30" x2="610" y2="30" />
+              <line x1="45" y1="85" x2="610" y2="85" />
+              <line x1="45" y1="140" x2="610" y2="140" />
+              <line x1="45" y1="195" x2="610" y2="195" />
+            </g>
+
+            <!-- Age 40 & 60 vertical markers -->
+            <line x1="271" y1="20" x2="271" y2="195" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="271" y="14" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">40</text>
+            <line x1="384" y1="20" x2="384" y2="195" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="384" y="14" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">60</text>
+
+            <!-- Baseline Unawakened Drift Curve (Static Reference) -->
+            <path d="M 45 145 L 158 70 L 271 65 L 300 95 L 384 115 L 415 162 L 500 185 L 610 195" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="5 4" />
+
+            <!-- Dynamic Awakened Path (Updated via JS) -->
+            <path id="simAwakenedPath" d="" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- X-Axis Labels -->
+            <g fill="currentColor" class="text-slate-500 dark:text-slate-400" font-size="10" text-anchor="middle">
+              <text x="45" y="216">0</text>
+              <text x="158" y="216">20</text>
+              <text x="271" y="216">40</text>
+              <text x="384" y="216">60</text>
+              <text x="497" y="216">80</text>
+              <text x="610" y="216">100+</text>
+            </g>
+          </svg>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-emerald-600 inline-block rounded"></span>Your Awakened Path</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-rose-400 inline-block rounded"></span>Unawakened Drift (Sharp cliffs at 44 &amp; 60)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: THE VIVEKANANDA PARADOX & THE GLOBAL RESEARCH GAP           -->
+    <!-- ===================================================================== -->
+    <section id="vivekananda" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">Module 05 • Historical Insight &amp; Scientific Policy</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">The Vivekananda Paradox &amp; The Global Research Gap</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          Why did some of humanity's brightest flames—Swami Vivekananda (39), Adi Shankaracharya (32), and Srinivasa Ramanujan (32)—burn out around or before 40? And why does modern research funding still overlook this decisive human transition?
+        </p>
+      </div>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="rounded-3xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 p-6 sm:p-7">
+          <div class="inline-block px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs font-bold uppercase mb-3">Unpaced Intensity (The Tragedy of 40)</div>
+          <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-3">Genius Without Biological Pacing</h3>
+          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex gap-2.5"><span class="text-rose-500 font-bold">•</span><span><strong>Swami Vivekananda (1863–1902, Age 39):</strong> Relentless transcontinental travel, sleepless spiritual intensity, diabetes, asthma, and profound neglect of physiological recovery exhausted his biological battery right at the age-40 threshold.</span></li>
+            <li class="flex gap-2.5"><span class="text-rose-500 font-bold">•</span><span><strong>Adi Shankaracharya (Age 32) &amp; Ramanujan (Age 32):</strong> Extreme cognitive/spiritual throughput combined with nutritional and environmental strain left no physiological margin.</span></li>
+            <li class="flex gap-2.5"><span class="text-rose-500 font-bold">•</span><span><strong>The Lesson:</strong> When a high-voltage mind runs on an uncalibrated biological vessel, the age-40 checkpoint becomes a breaking point instead of a launchpad.</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/60 p-6 sm:p-7">
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase mb-3">Awakened Synthesis (Bringing Vivekananda Through 40)</div>
+          <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-3">Uniting Consciousness With Longevity</h3>
+          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>The Wonder Aspect:</strong> Treating age 40 as a sacred calibration alert allows the awakened mind to protect its nervous system, metabolic rhythm, and vascular reserve.</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>60+ Years of Blossoming:</strong> Imagine Vivekananda's clarity, compassion, and synthesis active not just to 39, but through ages 50, 70, 90, and 100+.</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span><strong>Compounding Legacy:</strong> Every decade after 40 multiplies institutional building, mentorship, and civilizational guidance.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Research Silo vs Unified Age-40 Science Blueprint -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-2">Why Global Funding Misses Age 40 — And The 4-Pillar Institute Blueprint</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+          Pharmaceutical funding overwhelmingly targets <em>late-stage diseases</em> (Alzheimer's, advanced heart failure, type-2 diabetes) rather than the <em>age-40 transition stage</em>, while Molecular Biology, Midlife Psychology, and Contemplative Lifestyle Wisdom remain trapped in disconnected silos.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase mb-1">Institute Pillar 1</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Multi-Omic 40s Cohorts</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Longitudinal tracking of proteomics, organ clocks, and lipid/glucose shifts specifically from ages 35 to 50.</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase mb-1">Institute Pillar 2</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Neuro-Wisdom Labs</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Mapping how emotional intelligence, deep sleep, and contemplative practices amplify post-40 cognitive synthesis.</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase mb-1">Institute Pillar 3</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white mb-1">East-West Lifestyle Trials</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Rigorous clinical trials combining resistance training, circadian nutrition, pranayama, and yogic nervous-system pacing.</p>
+          </div>
+          <div class="rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase mb-1">Institute Pillar 4</div>
+            <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Public Age-40 Checkups</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Universal preventive "Age-40 Awakening Audits" integrated into primary healthcare to prevent Wave-60 chronic disease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 6: PRACTICAL ARCHITECTURE — 6 PILLARS & SELF-AUDIT RADAR       -->
+    <!-- ===================================================================== -->
+    <section id="pillars" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Module 06 • Actionable Protocol &amp; Self-Audit</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">The 6 Pillars to Balance Old Age &amp; Cross 100+</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          Explore the six evidence-based pillars below, then score yourself in the interactive <strong>Age-40 Awakening Self-Audit</strong> to visualize your balance and receive personalized focus alerts.
+        </p>
+      </div>
+
+      <!-- 6 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase mb-1">Pillar 1</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">The Age-40 Biomarker Radar</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Establish your baseline early: <strong>ApoB, Lp(a), HbA1c, fasting insulin, home BP, hs-CRP, uACR (kidney)</strong>, plus functional vitality markers like <strong>VO2 max, grip strength</strong>, and sleep architecture.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase mb-1">Pillar 2</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">Metabolic &amp; Circadian Calibration</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Prioritize whole plant-rich meals, 30+ weekly fiber sources, and early dinners aligned with circadian rhythms. Renegotiate alcohol and late caffeine as hepatic enzymes shift around age 44.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase mb-1">Pillar 3</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">Muscle &amp; Mitochondrial Reserve</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Combine progressive resistance training (2–3x/week) with Zone-2 aerobic endurance (150+ min/week) to build a metabolic "glucose sponge" decades before the Age-60 carbohydrate shift.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase mb-1">Pillar 4</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">Autonomic &amp; Deep Sleep Mastery</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Protect 7–8 hours of glymphatic brain-cleaning sleep. Use daily breathwork (pranayama), meditation, and yoga to regulate cortisol and preserve your nervous system battery.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase mb-1">Pillar 5</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">World-Mastery &amp; Cognition</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Shift from raw hustle to deep leverage: lifelong cross-disciplinary learning, mentoring younger minds, and synthesizing decades of experience into durable frameworks.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase mb-1">Pillar 6</div>
+          <h3 class="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">Generativity &amp; Borderless Service</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Active purpose (<em>Ikigai</em> / <em>Seva</em>), community leadership, and creative legacy are among the strongest proven longevity amplifiers in Blue Zones and centenarian cohorts.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Self-Audit + Live SVG Hexagon Radar Chart -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white">Interactive Age-40 Awakening Self-Audit</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Rate your current alignment (1–10) across each pillar to generate your live balance radar and priority alert.</p>
+
+            <div id="auditSliders" class="space-y-3.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <div id="auditAlert" class="rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-4 text-sm text-amber-900 dark:text-amber-200">
+              <!-- Dynamic personalized alert -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <svg id="radarSvg" viewBox="0 0 360 340" class="w-full max-w-sm h-auto" role="img" aria-label="6-Pillar Awakening Radar Chart">
+              <!-- Populated dynamically via JS -->
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 7: THE 0→100+ DECADE-BY-DECADE BLOSSOMING TIMELINE             -->
+    <!-- ===================================================================== -->
+    <section id="timeline" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Module 07 • The Complete Lifespan Arc</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">The 0→100+ Decade-by-Decade Blossoming Timeline</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-3xl">
+          Click any life stage below to explore how laying the foundation from 0–40 and awakening at 40 unlocks six decades of compounding radiance.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <!-- Interactive Step Buttons -->
+        <div id="timelineSteps" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Stage Detail Card -->
+        <div id="timelineDetail" class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-6 transition-all">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-16 py-10 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto px-4 space-y-2">
+      <p class="font-serif text-sm font-semibold text-slate-700 dark:text-slate-300">The Age-40 Awakening — 0 → 40 → 100+ Blossoming Architecture</p>
+      <p>Synthesizing nonlinear multi-omics (Stanford Medicine / Nature Aging 2024), plasma proteome organ-clock research, MIT/Harvard cognitive lifespan studies, and timeless contemplative wisdom. Educational &amp; informational synthesis—not a substitute for individualized medical advice.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. LIGHT / DARK MODE TOGGLE
+    // -----------------------------------------------------------------------
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    // Respect system preference initially
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      renderRadarChart(); // Refresh radar colors for contrast
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. MODULE 2: CLICKABLE ORGAN SYSTEM EXPLORER
+    // -----------------------------------------------------------------------
+    const organSystems = [
+      {
+        id: 'heart',
+        name: 'Heart & Arteries',
+        wave: 'Wave 1 (~44) & Wave 2 (~60)',
+        alert: 'Subtle arterial stiffening, rising ApoB/LDL particle burden, and silent blood pressure creep.',
+        reality: 'Stanford multi-omics revealed major cardiovascular and lipid-metabolism shifts beginning in the mid-40s in both men and women.',
+        strategy: 'Track ApoB, Lp(a), and home blood pressure at 40; combine 150+ min/week Zone-2 cardio with Mediterranean/whole-plant fiber.'
+      },
+      {
+        id: 'liver',
+        name: 'Liver & Metabolism',
+        wave: 'Wave 1 (~44)',
+        alert: 'Slower recovery from alcohol, late-day caffeine disrupting sleep, and visceral fat accumulation.',
+        reality: 'Enzymatic pathways governing lipid, alcohol, and caffeine clearance undergo a sharp nonlinear shift around age 44.',
+        strategy: 'Shift dinner earlier (circadian alignment), minimize alcohol, cut caffeine after noon, and prioritize polyphenol-rich whole foods.'
+      },
+      {
+        id: 'muscle',
+        name: 'Muscle & Connective',
+        wave: 'Wave 1 (~44) & Wave 2 (~60)',
+        alert: 'Longer recovery from intense workouts, early tendon stiffness, and gradual sarcopenia risk.',
+        reality: 'Skin, muscle, and extracellular matrix proteins remodel significantly at 44 and again at 60.',
+        strategy: 'Progressive resistance training 2–3x/week, adequate protein (~1.2–1.6 g/kg), and daily mobility/yoga to preserve lean mass.'
+      },
+      {
+        id: 'brain',
+        name: 'Brain & Glymphatic',
+        wave: 'Continuous (40+ Crucial)',
+        alert: 'Fragmented sleep, chronic sympathetic stress, and mental fatigue under unpaced workloads.',
+        reality: 'Deep slow-wave sleep drives glymphatic clearance of metabolic waste; chronic cortisol accelerates hippocampal aging.',
+        strategy: 'Guard 7–8h sleep sanctuary, practice daily pranayama/meditation, and transition from frantic speed to deep cognitive leverage.'
+      },
+      {
+        id: 'immune',
+        name: 'Immune Shield',
+        wave: 'Wave 2 (~60)',
+        alert: 'Low-grade chronic inflammation ("inflammaging") and slower recovery from infections.',
+        reality: 'Immune regulation pathways show one of the sharpest nonlinear shifts at age 60 (immunosenescence).',
+        strategy: 'Build an anti-inflammatory reserve at 40: diverse gut microbiome (30+ plants/week), hs-CRP monitoring, and restorative sleep.'
+      },
+      {
+        id: 'kidney',
+        name: 'Kidneys & Glucose',
+        wave: 'Wave 2 (~60)',
+        alert: 'Post-meal glucose spikes, rising fasting insulin, and gradual decline in filtration reserve.',
+        reality: 'Carbohydrate metabolism and kidney function markers shift sharply around age 60.',
+        strategy: 'Monitor HbA1c, fasting insulin, and uACR starting at 40; walk 10–15 minutes after meals and build muscle as a glucose sink.'
+      }
+    ];
+
+    let activeOrganId = 'heart';
+
+    function renderOrganExplorer() {
+      const btnContainer = document.getElementById('organButtons');
+      const panel = document.getElementById('organPanel');
+
+      btnContainer.innerHTML = organSystems.map(org => {
+        const isActive = org.id === activeOrganId;
+        return `
+          <button onclick="selectOrgan('${org.id}')" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-left border transition ${
+            isActive
+              ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+          }">
+            ${org.name}
+          </button>
+        `;
+      }).join('');
+
+      const active = organSystems.find(o => o.id === activeOrganId);
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="font-serif text-xl font-bold text-slate-900 dark:text-white">${active.name}</h4>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">${active.wave}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400 mb-1">1. Alert Signal</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${active.alert}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">2. Molecular Reality</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${active.reality}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">3. Age-40 Balancing Strategy</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${active.strategy}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOrgan(id) {
+      activeOrganId = id;
+      renderOrganExplorer();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. MODULE 3: COGNITIVE CURVE OVERLAY TOGGLE
+    // -----------------------------------------------------------------------
+    function setCogMode(mode) {
+      const speed = document.getElementById('curve-speed');
+      const eq = document.getElementById('curve-eq');
+      const wisdom = document.getElementById('curve-wisdom');
+      const leverage = document.getElementById('curve-leverage');
+
+      ['all', 'speed', 'wisdom'].forEach(m => {
+        const btn = document.getElementById('cogBtn-' + m);
+        if (m === mode) {
+          btn.classList.add('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      if (mode === 'all') {
+        speed.style.opacity = '1';
+        eq.style.opacity = '1';
+        wisdom.style.opacity = '1';
+        leverage.style.opacity = '1';
+      } else if (mode === 'speed') {
+        speed.style.opacity = '1';
+        eq.style.opacity = '0.2';
+        wisdom.style.opacity = '0.2';
+        leverage.style.opacity = '0.2';
+      } else {
+        speed.style.opacity = '0.18';
+        eq.style.opacity = '1';
+        wisdom.style.opacity = '1';
+        leverage.style.opacity = '1';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MODULE 4: INTERACTIVE AGE-40 CALIBRATION SIMULATOR
+    // -----------------------------------------------------------------------
+    function applySimPreset(m, s, sl, b, p) {
+      document.getElementById('sim-metabolic').value = m;
+      document.getElementById('sim-strength').value = s;
+      document.getElementById('sim-sleep').value = sl;
+      document.getElementById('sim-biomarker').value = b;
+      document.getElementById('sim-purpose').value = p;
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const m = Number(document.getElementById('sim-metabolic').value);
+      const s = Number(document.getElementById('sim-strength').value);
+      const sl = Number(document.getElementById('sim-sleep').value);
+      const b = Number(document.getElementById('sim-biomarker').value);
+      const p = Number(document.getElementById('sim-purpose').value);
+
+      document.getElementById('val-metabolic').textContent = m;
+      document.getElementById('val-strength').textContent = s;
+      document.getElementById('val-sleep').textContent = sl;
+      document.getElementById('val-biomarker').textContent = b;
+      document.getElementById('val-purpose').textContent = p;
+
+      const avg = (m + s + sl + b + p) / 5;
+      const bioScore = (m * 0.28 + s * 0.28 + sl * 0.24 + b * 0.20);
+
+      // Compute KPIs
+      const healthspan = Math.round(68 + (bioScore * 0.34) + (p * 0.05));
+      const wave60Buffer = Math.round(15 + bioScore * 0.82);
+      const leverage = (1.2 + (p / 100) * 3.1 + (sl / 100) * 1.4).toFixed(1);
+      const impact = Math.round(avg * 11.2);
+
+      document.getElementById('kpi-healthspan').textContent = healthspan >= 100 ? `${healthspan}+ yrs` : `${healthspan} yrs`;
+      document.getElementById('kpi-buffer').textContent = `${wave60Buffer}%`;
+      document.getElementById('kpi-leverage').textContent = `${leverage}x`;
+      document.getElementById('kpi-impact').textContent = impact;
+
+      // Map vitality (0..100) to SVG Y coordinate (195 = 0, 30 = 100)
+      const yMap = (val) => Math.round(195 - (Math.max(0, Math.min(100, val)) / 100) * 165);
+
+      const v0 = 30;
+      const v20 = 76;
+      const v40 = 80;
+      const v44 = 80 - (100 - bioScore) * 0.24;
+      const v60 = Math.max(25, v44 - (100 - bioScore) * 0.22 + (p * 0.08));
+      const v80 = Math.max(15, v60 - (100 - bioScore) * 0.28 + (p * 0.06));
+      const v100 = Math.max(6, v80 - (100 - bioScore) * 0.30 + (p * 0.05));
+
+      const pathD = `M 45 ${yMap(v0)} L 158 ${yMap(v20)} L 271 ${yMap(v40)} L 300 ${yMap(v44)} L 384 ${yMap(v60)} L 497 ${yMap(v80)} L 610 ${yMap(v100)}`;
+      document.getElementById('simAwakenedPath').setAttribute('d', pathD);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MODULE 6: 6-PILLAR SELF-AUDIT & LIVE SVG RADAR CHART
+    // -----------------------------------------------------------------------
+    const auditPillars = [
+      { key: 'biomarker', label: 'Biomarker Radar', val: 7 },
+      { key: 'metabolic', label: 'Metabolic Rhythm', val: 8 },
+      { key: 'muscle', label: 'Muscle & Zone-2', val: 6 },
+      { key: 'sleep', label: 'Sleep & Autonomic', val: 8 },
+      { key: 'cognition', label: 'World-Mastery', val: 8 },
+      { key: 'service', label: 'Generativity & Seva', val: 9 }
+    ];
+
+    function initAuditSliders() {
+      const container = document.getElementById('auditSliders');
+      container.innerHTML = auditPillars.map((p, idx) => `
+        <div>
+          <div class="flex justify-between text-xs font-medium mb-1">
+            <span class="text-slate-700 dark:text-slate-300">${idx + 1}. ${p.label}</span>
+            <span id="audit-val-${idx}" class="font-bold text-amber-600 dark:text-amber-400">${p.val} / 10</span>
+          </div>
+          <input type="range" min="1" max="10" value="${p.val}" class="w-full custom-slider" oninput="updateAudit(${idx}, this.value)" />
+        </div>
+      `).join('');
+      renderRadarChart();
+    }
+
+    function updateAudit(idx, value) {
+      auditPillars[idx].val = Number(value);
+      document.getElementById(`audit-val-${idx}`).textContent = `${value} / 10`;
+      renderRadarChart();
+    }
+
+    function renderRadarChart() {
+      const svg = document.getElementById('radarSvg');
+      const cx = 180, cy = 170, maxR = 115;
+      const isDark = htmlEl.classList.contains('dark');
+      const gridStroke = isDark ? '#334155' : '#cbd5e1';
+      const labelFill = isDark ? '#cbd5e1' : '#334155';
+
+      let html = '';
+
+      // Concentric hexagons (levels 2, 4, 6, 8, 10)
+      [2, 4, 6, 8, 10].forEach(level => {
+        const r = (level / 10) * maxR;
+        const pts = auditPillars.map((_, i) => {
+          const angle = (Math.PI / 3) * i - Math.PI / 2;
+          return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+        }).join(' ');
+        html += `<polygon points="${pts}" fill="none" stroke="${gridStroke}" stroke-width="1" />`;
+      });
+
+      // Axis lines & Labels
+      auditPillars.forEach((p, i) => {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const x2 = cx + maxR * Math.cos(angle);
+        const y2 = cy + maxR * Math.sin(angle);
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gridStroke}" stroke-width="1" />`;
+
+        const lx = cx + (maxR + 24) * Math.cos(angle);
+        const ly = cy + (maxR + 18) * Math.sin(angle);
+        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${labelFill}" font-size="10.5" font-weight="600">${p.label}</text>`;
+      });
+
+      // User Data Polygon
+      const dataPts = auditPillars.map((p, i) => {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const r = (p.val / 10) * maxR;
+        return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+      }).join(' ');
+
+      html += `<polygon points="${dataPts}" fill="rgba(217, 119, 6, 0.25)" stroke="#d97706" stroke-width="2.5" />`;
+
+      // Data Dots
+      auditPillars.forEach((p, i) => {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        const r = (p.val / 10) * maxR;
+        html += `<circle cx="${(cx + r * Math.cos(angle)).toFixed(1)}" cy="${(cy + r * Math.sin(angle)).toFixed(1)}" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />`;
+      });
+
+      svg.innerHTML = html;
+
+      // Update Personalized Focus Alert
+      const lowest = [...auditPillars].sort((a, b) => a.val - b.val)[0];
+      const avg = (auditPillars.reduce((acc, cur) => acc + cur.val, 0) / 6).toFixed(1);
+      document.getElementById('auditAlert').innerHTML = `
+        <strong>Awakening Balance Score: ${avg} / 10.</strong> Your highest-leverage calibration opportunity right now is <strong>${lowest.label} (${lowest.val}/10)</strong>. Strengthening this single pillar first will disproportionately buffer your Wave-44 and Wave-60 transitions.
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MODULE 7: 0->100+ DECADE-BY-DECADE TIMELINE EXPLORER
+    // -----------------------------------------------------------------------
+    const timelineData = [
+      {
+        range: '0–20',
+        title: 'Neural & Physical Foundation',
+        subtitle: 'Building the Vessel',
+        bio: 'Peak neuroplasticity, bone density accumulation, and immune education.',
+        mind: 'Absorbing language, curiosity, character, and foundational worldview.',
+        contribution: 'Preparing the runway; discovering core talents and values.'
+      },
+      {
+        range: '20–40',
+        title: 'Acceleration & World Discovery',
+        subtitle: 'Reaching Runway Velocity',
+        bio: 'Peak raw processing speed and physical resilience; biological autopilot still masks lifestyle debt.',
+        mind: 'Testing the world through career, relationships, failure, and intense experimentation.',
+        contribution: 'High-energy execution, skill mastery, and building initial momentum.'
+      },
+      {
+        range: 'Age 40',
+        title: 'THE GREAT AWAKENING',
+        subtitle: 'Biological Alert & Conscious Gear-Shift',
+        bio: 'Wave-1 molecular checkpoint (~44) arrives. The body invites you to replace autopilot with conscious stewardship.',
+        mind: 'The Vivekananda Paradox resolved: intense clarity unites with nervous-system pacing and biomarker awareness.',
+        contribution: 'Liftoff from the runway—shifting from raw hustle to deep systems leverage.'
+      },
+      {
+        range: '40–60',
+        title: 'High Maturity & Peak Leverage',
+        subtitle: 'Knowing the World, Mastering Systems',
+        bio: 'Calibrated metabolism, strength reserve, and deep sleep keep biological age flat while peers drift.',
+        mind: 'Emotional intelligence peaks; crystallized wisdom integrates decades of lived patterns.',
+        contribution: 'Leading institutions, mentoring rising generations, and solving complex societal challenges.'
+      },
+      {
+        range: '60–80',
+        title: 'Balanced Radiance & Mentorship',
+        subtitle: 'Crossing Wave 2 With Strength',
+        bio: 'Because Wave-60 immune and glucose shifts were buffered 20 years earlier, vitality remains remarkably intact.',
+        mind: 'Calm perspective, deep synthesis, and freedom from ego-driven urgency.',
+        contribution: 'Multiplying others—shaping culture, policy, science, and community resilience.'
+      },
+      {
+        range: '80–100+',
+        title: 'Centenarian Blossoming',
+        subtitle: 'Living Wisdom & Guiding Civilizations',
+        bio: 'Preserved mobility, cognitive clarity, and strong social purpose sustain joyful longevity past 100.',
+        mind: 'Panoramic historical wisdom spanning a full century of human evolution.',
+        contribution: 'Living beacon of serenity, intergenerational unity, and borderless service.'
+      }
+    ];
+
+    let activeStageIdx = 2; // Default to Age 40: The Great Awakening
+
+    function renderTimeline() {
+      const stepsEl = document.getElementById('timelineSteps');
+      const detailEl = document.getElementById('timelineDetail');
+
+      stepsEl.innerHTML = timelineData.map((stage, idx) => {
+        const isActive = idx === activeStageIdx;
+        const isForty = stage.range === 'Age 40';
+        return `
+          <button onclick="selectTimeline(${idx})" class="p-3 rounded-2xl text-left border transition ${
+            isActive
+              ? (isForty ? 'bg-amber-600 text-white border-amber-600 shadow-md' : 'bg-slate-900 dark:bg-emerald-600 text-white border-transparent shadow-md')
+              : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400'
+          }">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-80">${stage.range}</div>
+            <div class="text-xs font-semibold mt-0.5 line-clamp-1">${stage.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const s = timelineData[activeStageIdx];
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">${s.range} • ${s.subtitle}</span>
+            <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mt-0.5">${s.title}</h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">Biological Reality</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${s.bio}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400 mb-1">Cognitive &amp; Conscious State</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${s.mind}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80">
+            <div class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">World Contribution</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${s.contribution}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTimeline(idx) {
+      activeStageIdx = idx;
+      renderTimeline();
+    }
+
+    // -----------------------------------------------------------------------
+    // INITIALIZE ALL INTERACTIVE MODULES ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderOrganExplorer();
+      updateSimulator();
+      initAuditSliders();
+      renderTimeline();
+    });
+  </script>
+</body>
+</html>
